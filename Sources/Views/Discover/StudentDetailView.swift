@@ -78,6 +78,9 @@ struct StudentDetailView: View {
                             .font(.caption.weight(.medium))
                             .foregroundStyle(.indigo)
                     }
+                    Label(peer.verificationTier.rawValue, systemImage: peer.verificationTier.symbolName)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(peer.verificationTier.badgeColor)
                 }
                 Spacer()
                 MatchRingBadge(score: match.matchScore, isMutual: match.isMutualSwap)

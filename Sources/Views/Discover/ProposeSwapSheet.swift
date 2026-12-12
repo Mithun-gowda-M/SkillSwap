@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 struct ProposeSwapSheet: View {
     @Environment(SkillSwapStore.self) private var store
@@ -14,6 +15,8 @@ struct ProposeSwapSheet: View {
     @State private var selectedFormat: SessionFormat
     @State private var introNote: String = ""
     @State private var didSubmit = false
+
+    private let escrowTip = EscrowTrustTip()
 
     init(peer: StudentProfile, initialSkillToLearn: SkillOffering) {
         self.peer = peer
@@ -92,16 +95,17 @@ struct ProposeSwapSheet: View {
                     }
                 } else {
                     HStack {
-                        Image(systemName: "sparkles")
+                        Image(systemName: "lock.shield.fill")
                             .foregroundStyle(.orange)
                         Text(
                             store.canProposeCreditSwap()
-                            ? "Spends 1 Swap Credit. You earn it back anytime you teach!"
+                            ? "1 Credit is held safely in Escrow until both confirm completion."
                             : "You have 0 credits left—offer a 1-for-1 swap or help someone on the Board!"
                         )
                         .font(.caption)
                         .foregroundStyle(store.canProposeCreditSwap() ? AnyShapeStyle(.secondary) : AnyShapeStyle(.red))
                     }
+                    .popoverTip(escrowTip)
                 }
             }
 

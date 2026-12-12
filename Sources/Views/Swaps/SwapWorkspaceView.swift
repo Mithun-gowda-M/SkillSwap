@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 struct SwapWorkspaceView: View {
     @Environment(SkillSwapStore.self) private var store
@@ -8,7 +9,11 @@ struct SwapWorkspaceView: View {
     @State private var draftMessage = ""
     @State private var showingCompleteSheet = false
     @State private var showingStudio = false
+    @State private var showingSkillProof = false
     @State private var endorsementText = ""
+    @State private var selectedTags: Set<String> = ["Patient Mentor"]
+
+    private let studioTip = SwapStudioTip()
 
     private var swap: SkillSwapSession? {
         store.swaps.first { $0.id == swapId }
@@ -54,6 +59,9 @@ struct SwapWorkspaceView: View {
                 }
                 .fullScreenCover(isPresented: $showingStudio) {
                     SwapStudioView(swapId: swap.id)
+                }
+                .sheet(isPresented: $showingSkillProof) {
+                    SkillProofView(learnerName: store.myProfile.name, swap: swap)
                 }
             } else {
                 ContentUnavailableView("Swap Not Found", systemImage: "questionmark.circle")
@@ -114,6 +122,42 @@ struct SwapWorkspaceView: View {
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
 
         if swap.status == .active {
+            if swap.isEscrowLocked {
+                HStack(spacing: 10) {
+                    Image(systemName: "lock.shield.fill")
+                        .foregroundStyle(.orange)
+                    Text("1 Swap Credit is safely held in Escrow until you both finish.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                }
+                .padding(12)
+                .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+
+            HStack(spacing: 12) {
+                Image(systemName: swap.isCampusCheckedIn ? "checkmark.shield.fill" : "shield.lefthalf.filled")
+                    .font(.title3)
+                    .foregroundStyle(swap.isCampusCheckedIn ? .green : .blue)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(swap.isCampusCheckedIn ? "Safety Check-In Active" : "Campus Meetup Safety")
+                        .font(.subheadline.bold())
+                    Text("Zone: \(swap.format.rawValue) • Public peer meetup")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Button(swap.isCampusCheckedIn ? "Checked In" : "Check In") {
+                    withAnimation(.spring) {
+                        store.toggleCampusCheckIn(swapId: swap.id)
+                    }
+                }
+                .buttonStyle(.bordered)
+                .tint(swap.isCampusCheckedIn ? .green : .blue)
+            }
+            .padding(14)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+
             Button {
                 showingStudio = true
             } label: {
@@ -127,7 +171,7 @@ struct SwapWorkspaceView: View {
                         Text("Launch Live Swap Studio")
                             .font(.headline)
                             .foregroundStyle(.white)
-                        Text("Split Timer • Interactive Whiteboard • NLP Flashcards")
+                        Text("Split Timer • Sketch Canvas • Voice Flashcards")
                             .font(.caption)
                             .foregroundStyle(.white.opacity(0.88))
                     }
@@ -139,6 +183,38 @@ struct SwapWorkspaceView: View {
                 .background(
                     LinearGradient(
                         colors: [.indigo, .purple],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    in: RoundedRectangle(cornerRadius: 18, style: .continuous)
+                )
+            }
+            .buttonStyle(.plain)
+            .popoverTip(studioTip)
+        } else if swap.status == .completed {
+            Button {
+                showingSkillProof = true
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "checkmark.seal.fill")
+                        .font(.title2)
+                        .foregroundStyle(.white)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("View Verified Skill Proof")
+                            .font(.headline)
+                            .foregroundStyle(.white)
+                        Text("Open & share your peer micro-credential")
+                            .font(.caption)
+                            .foregroundStyle(.white.opacity(0.88))
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .foregroundStyle(.white.opacity(0.85))
+                }
+                .padding(14)
+                .background(
+                    LinearGradient(
+                        colors: [.teal, .indigo],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     ),
@@ -252,9 +328,39 @@ struct SwapWorkspaceView: View {
                 .padding(.horizontal)
 
                 TextField("Leave a quick endorsement for \(swap.peerName)...", text: $endorsementText, axis: .vertical)
-                    .lineLimit(3...4)
+                    .lineLimit(2...4)
                     .textFieldStyle(.roundedBorder)
                     .padding(.horizontal)
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Highlight Peer Strengths")
+                        .font(.caption.bold())
+                        .foregroundStyle(.secondary)
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 135), spacing: 8)], spacing: 8) {
+                        ForEach(BehaviorTagPresets.all, id: \.self) { tag in
+                            let isSelected = selectedTags.contains(tag)
+                            Button {
+                                if isSelected {
+                                    selectedTags.remove(tag)
+                                } else {
+                                    selectedTags.insert(tag)
+                                }
+                            } label: {
+                                Text(tag)
+                                    .font(.caption.weight(.semibold))
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 7)
+                                    .background(
+                                        isSelected ? Color.indigo : Color(.tertiarySystemGroupedBackground),
+                                        in: Capsule()
+                                    )
+                                    .foregroundStyle(isSelected ? .white : .primary)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+                .padding(.horizontal)
 
                 Spacer()
 
@@ -262,7 +368,8 @@ struct SwapWorkspaceView: View {
                     let fallback = "Great session learning \(swap.skillToLearn)!"
                     store.completeSwap(
                         swap,
-                        endorsement: endorsementText.isEmpty ? fallback : endorsementText
+                        endorsement: endorsementText.isEmpty ? fallback : endorsementText,
+                        behavioralTags: Array(selectedTags).sorted()
                     )
                     showingCompleteSheet = false
                     dismiss()
@@ -284,6 +391,6 @@ struct SwapWorkspaceView: View {
                 }
             }
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.large])
     }
 }

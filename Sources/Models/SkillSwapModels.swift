@@ -86,6 +86,38 @@ struct LearningGoal: Identifiable, Codable, Hashable {
     var whyLearning: String
 }
 
+enum VerificationTier: String, Codable, Hashable {
+    case campusVerified = "Campus ID Verified"
+    case peerEndorsed = "Peer Endorsed"
+    case topMentor = "Distinguished Mentor"
+
+    var symbolName: String {
+        switch self {
+        case .campusVerified: return "checkmark.shield.fill"
+        case .peerEndorsed: return "person.badge.shield.checkmark.fill"
+        case .topMentor: return "rosette"
+        }
+    }
+
+    var badgeColor: Color {
+        switch self {
+        case .campusVerified: return .blue
+        case .peerEndorsed: return .teal
+        case .topMentor: return .indigo
+        }
+    }
+}
+
+enum BehaviorTagPresets {
+    static let all: [String] = [
+        "Patient Mentor",
+        "Visual Explainer",
+        "Hands-On Practice",
+        "On-Time",
+        "Confidence Builder"
+    ]
+}
+
 struct StudentProfile: Identifiable, Codable, Hashable {
     var id: UUID = UUID()
     var name: String
@@ -100,6 +132,7 @@ struct StudentProfile: Identifiable, Codable, Hashable {
     var preferredFormats: [SessionFormat]
     var rating: Double
     var completedSwapsCount: Int
+    var verificationTier: VerificationTier = .campusVerified
     var endorsements: [String]
 
     var initials: String {
@@ -168,6 +201,9 @@ struct SkillSwapSession: Identifiable, Codable, Hashable {
     var messages: [SwapMessage]
     var flashcards: [FlashcardItem] = []
     var sketchCount: Int = 0
+    var isEscrowLocked: Bool = false
+    var isCampusCheckedIn: Bool = false
+    var behavioralTags: [String] = []
     var endorsementLeft: String?
 
     var peerInitials: String {

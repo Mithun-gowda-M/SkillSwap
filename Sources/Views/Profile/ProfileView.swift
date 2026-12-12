@@ -61,6 +61,12 @@ struct ProfileView: View {
             }
             .listRowInsets(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
 
+            if store.escrowedCredits > 0 {
+                Label("\(store.escrowedCredits) Credit currently protected in Escrow", systemImage: "lock.shield.fill")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.orange)
+            }
+
             NavigationLink {
                 ImpactDashboardView()
             } label: {

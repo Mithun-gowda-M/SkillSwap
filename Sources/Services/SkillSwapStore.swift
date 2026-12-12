@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import TipKit
 
 enum SkillMatchEngine {
     static func match(myProfile: StudentProfile, peer: StudentProfile) -> SwapMatch {
@@ -100,6 +101,7 @@ final class SkillSwapStore {
     var skillJams: [SkillJamCircle] = SampleData.initialSkillJams
     var rippleChain: [RippleLink] = SampleData.initialRippleChain
     var swapCredits: Int = 3
+    var escrowedCredits: Int = 0
     var creditHistory: [CreditTransaction] = SampleData.initialTransactions
 
     var completedSwaps: [SkillSwapSession] {
@@ -237,10 +239,11 @@ final class SkillSwapStore {
         if !isMutual {
             guard swapCredits > 0 else { return }
             swapCredits -= 1
+            escrowedCredits += 1
             creditHistory.insert(
                 CreditTransaction(
-                    title: "Requested \(skillToLearn.name)",
-                    subtitle: "Reserved 1 credit with \(peer.name)",
+                    title: "Escrow: \(skillToLearn.name)",
+                    subtitle: "1 credit held safely until \(peer.name) completes",
                     delta: -1,
                     dateLabel: "Today"
                 ),
@@ -287,7 +290,8 @@ final class SkillSwapStore {
                     timestampLabel: "Just now"
                 )
             ],
-            flashcards: cards
+            flashcards: cards,
+            isEscrowLocked: !isMutual
         )
 
         swaps.insert(newSession, at: 0)
@@ -328,12 +332,14 @@ final class SkillSwapStore {
 
     func declineSwap(_ swap: SkillSwapSession) {
         guard let idx = swaps.firstIndex(where: { $0.id == swap.id }) else { return }
-        if swaps[idx].status == .pendingOutgoing && swaps[idx].swapType == .creditBased {
+        if swaps[idx].isEscrowLocked {
+            swaps[idx].isEscrowLocked = false
+            escrowedCredits = max(0, escrowedCredits - 1)
             swapCredits += 1
             creditHistory.insert(
                 CreditTransaction(
-                    title: "Cancelled \(swaps[idx].skillToLearn)",
-                    subtitle: "Refunded 1 Swap Credit",
+                    title: "Escrow Refunded: \(swaps[idx].skillToLearn)",
+                    subtitle: "Returned 1 Swap Credit automatically",
                     delta: 1,
                     dateLabel: "Today"
                 ),
@@ -341,6 +347,11 @@ final class SkillSwapStore {
             )
         }
         swaps[idx].status = .declined
+    }
+
+    func toggleCampusCheckIn(swapId: UUID) {
+        guard let idx = swaps.firstIndex(where: { $0.id == swapId }) else { return }
+        swaps[idx].isCampusCheckedIn.toggle()
     }
 
     func toggleMilestone(swapId: UUID, milestoneId: UUID) {
@@ -382,12 +393,27 @@ final class SkillSwapStore {
         )
     }
 
-    func completeSwap(_ swap: SkillSwapSession, endorsement: String) {
+    func completeSwap(_ swap: SkillSwapSession, endorsement: String, behavioralTags: [String] = []) {
         guard let idx = swaps.firstIndex(where: { $0.id == swap.id }) else { return }
         swaps[idx].status = .completed
         let trimmed = endorsement.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty {
             swaps[idx].endorsementLeft = trimmed
+        }
+        swaps[idx].behavioralTags = behavioralTags
+
+        if swaps[idx].isEscrowLocked {
+            swaps[idx].isEscrowLocked = false
+            escrowedCredits = max(0, escrowedCredits - 1)
+            creditHistory.insert(
+                CreditTransaction(
+                    title: "Escrow Released: \(swaps[idx].skillToLearn)",
+                    subtitle: "Verified completion with \(swaps[idx].peerName)",
+                    delta: 0,
+                    dateLabel: "Today"
+                ),
+                at: 0
+            )
         }
 
         for mIdx in swaps[idx].milestones.indices {
@@ -543,7 +569,9 @@ final class SkillSwapStore {
         skillJams = SampleData.initialSkillJams
         rippleChain = SampleData.initialRippleChain
         swapCredits = 3
+        escrowedCredits = 0
         creditHistory = SampleData.initialTransactions
         hasCompletedOnboarding = false
+        try? Tips.resetDatastore()
     }
 }

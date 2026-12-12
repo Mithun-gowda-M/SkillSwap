@@ -378,6 +378,7 @@ private struct FlashcardsPane: View {
     let swap: SkillSwapSession
 
     @State private var flippedCardIds: Set<UUID> = []
+    @State private var speechCoach = SpeechCoach()
 
     private var masteredCount: Int {
         swap.flashcards.filter(\.isMastered).count
@@ -438,19 +439,48 @@ private struct FlashcardsPane: View {
 
                         Divider()
 
-                        Button {
-                            withAnimation(.snappy) {
-                                store.toggleFlashcardMastered(swapId: swap.id, cardId: card.id)
+                        HStack {
+                            Button {
+                                withAnimation(.snappy) {
+                                    store.toggleFlashcardMastered(swapId: swap.id, cardId: card.id)
+                                }
+                            } label: {
+                                Label(
+                                    card.isMastered ? "Mastered!" : "Mark as Understood",
+                                    systemImage: card.isMastered ? "checkmark.circle.fill" : "circle"
+                                )
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(card.isMastered ? .green : .indigo)
                             }
-                        } label: {
-                            Label(
-                                card.isMastered ? "Mastered!" : "Mark as Understood",
-                                systemImage: card.isMastered ? "checkmark.circle.fill" : "circle"
-                            )
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(card.isMastered ? .green : .indigo)
+                            .buttonStyle(.plain)
+
+                            Spacer()
+
+                            let isSpeaking = speechCoach.activeCardId == card.id
+                            Button {
+                                let spokenText = isFlipped ? card.answer : card.prompt
+                                speechCoach.toggleSpeak(
+                                    text: spokenText,
+                                    skillName: swap.skillToLearn,
+                                    cardId: card.id
+                                )
+                            } label: {
+                                Label(
+                                    isSpeaking ? "Stop Audio" : "Listen",
+                                    systemImage: isSpeaking ? "speaker.wave.2.fill" : "speaker.wave.2"
+                                )
+                                .font(.caption.weight(.semibold))
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 5)
+                                .background(
+                                    (isSpeaking ? Color.teal : Color.indigo).opacity(0.14),
+                                    in: Capsule()
+                                )
+                                .foregroundStyle(isSpeaking ? .teal : .indigo)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Listen to flashcard aloud")
                         }
-                        .buttonStyle(.plain)
                     }
                     .padding(16)
                     .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
@@ -461,6 +491,9 @@ private struct FlashcardsPane: View {
                 }
             }
             .padding()
+        }
+        .onDisappear {
+            speechCoach.stop()
         }
     }
 }

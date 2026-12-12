@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 struct DiscoverView: View {
     @Environment(SkillSwapStore.self) private var store
@@ -7,6 +8,8 @@ struct DiscoverView: View {
     @State private var mutualOnly: Bool = false
     @State private var selectedPeer: StudentProfile? = nil
     @State private var viewMode: DiscoverMode = .list
+
+    private let skillGraphTip = SkillGraphTip()
 
     enum DiscoverMode: String, CaseIterable, Identifiable {
         case list = "List"
@@ -156,6 +159,7 @@ struct DiscoverView: View {
                 }
             }
             .pickerStyle(.segmented)
+            .popoverTip(skillGraphTip)
             .padding(.horizontal)
         }
     }
@@ -269,6 +273,9 @@ private struct StudentMatchCard: View {
                     HStack(spacing: 6) {
                         Text(match.student.name)
                             .font(.headline)
+                        Image(systemName: match.student.verificationTier.symbolName)
+                            .font(.caption)
+                            .foregroundStyle(match.student.verificationTier.badgeColor)
                         Text("• \(match.student.year)")
                             .font(.caption)
                             .foregroundStyle(.secondary)

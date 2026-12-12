@@ -93,6 +93,7 @@ enum SampleData {
             preferredFormats: [.studentCafe, .campusLibrary, .videoCall],
             rating: 5.0,
             completedSwapsCount: 9,
+            verificationTier: .topMentor,
             endorsements: [
                 "Transformed my app screens in one session!",
                 "Super organized and shares great Figma templates."
@@ -138,6 +139,7 @@ enum SampleData {
             preferredFormats: [.studyLounge, .campusLibrary, .videoCall],
             rating: 4.9,
             completedSwapsCount: 12,
+            verificationTier: .peerEndorsed,
             endorsements: [
                 "Learned my first song in 40 minutes!",
                 "Zero pressure Spanish practice—really boosted my confidence."
@@ -183,6 +185,7 @@ enum SampleData {
             preferredFormats: [.campusLibrary, .videoCall],
             rating: 4.95,
             completedSwapsCount: 14,
+            verificationTier: .topMentor,
             endorsements: [
                 "Saved my midterm grade—everything finally clicked.",
                 "Best visual math explanations on campus."
@@ -416,6 +419,7 @@ enum SampleData {
                     timestampLabel: "Tue"
                 )
             ],
+            behavioralTags: ["Confidence Builder", "Hands-On Practice"],
             endorsementLeft: "Chloe sharpened my resume bullets in 20 minutes flat!"
         )
     ]
