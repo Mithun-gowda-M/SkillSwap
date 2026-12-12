@@ -60,6 +60,14 @@ struct ProfileView: View {
                 statTile(value: "$\(store.estimatedMoneySaved)", label: "Saved", color: .green, icon: "dollarsign.circle.fill")
             }
             .listRowInsets(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+
+            NavigationLink {
+                ImpactDashboardView()
+            } label: {
+                Label("View Charts, Badges & Ripple Chain", systemImage: "chart.bar.xaxis")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.indigo)
+            }
         }
     }
 
@@ -197,10 +205,19 @@ private struct AddTeachingSkillSheet: View {
     @State private var proficiency: SkillProficiency = .intermediate
     @State private var overview = ""
 
+    private var extractedKeywords: [String] {
+        LessonPlanner.extractFocusKeywords(from: "\(name) \(overview)")
+    }
+
     var body: some View {
         NavigationStack {
             Form {
                 TextField("Skill name (e.g., React, Piano)", text: $name)
+                    .onChange(of: name) { _, newValue in
+                        if !newValue.isEmpty {
+                            category = LessonPlanner.suggestCategory(for: newValue)
+                        }
+                    }
                 Picker("Category", selection: $category) {
                     ForEach(SkillCategory.allCases) { cat in
                         Text(cat.rawValue).tag(cat)
@@ -213,6 +230,18 @@ private struct AddTeachingSkillSheet: View {
                 }
                 TextField("What will a 45-min session cover?", text: $overview, axis: .vertical)
                     .lineLimit(2...4)
+
+                if !extractedKeywords.isEmpty {
+                    Section("On-Device NLP Lesson Tags") {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 6) {
+                                ForEach(extractedKeywords, id: \.self) { word in
+                                    SkillPill(title: word, symbolName: "sparkles", color: category.accentColor)
+                                }
+                            }
+                        }
+                    }
+                }
             }
             .navigationTitle("Add Teaching Skill")
             .navigationBarTitleDisplayMode(.inline)

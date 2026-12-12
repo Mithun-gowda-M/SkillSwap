@@ -7,7 +7,6 @@ enum SkillMatchEngine {
         let myWantedCategories = Set(myProfile.learningGoals.map(\.category))
 
         let myTaughtNames = myProfile.teachingSkills.map { normalizedTokens($0.name) }
-        let myTaughtCategories = Set(myProfile.teachingSkills.map(\.category))
 
         let theyTeachYouWant = peer.teachingSkills.filter { offering in
             let tokens = normalizedTokens(offering.name)
@@ -38,7 +37,6 @@ enum SkillMatchEngine {
             score += 12
         }
 
-        // Exact keyword overlap bonus
         let exactLearnBonus = peer.teachingSkills.contains { offering in
             let tokens = normalizedTokens(offering.name)
             return myWantedNames.contains { !tokens.isDisjoint(with: $0) }
@@ -51,11 +49,9 @@ enum SkillMatchEngine {
         }
         if exactTeachBonus { score += 5 }
 
-        // Availability overlap bonus
         let sharedSlots = Set(myProfile.availability).intersection(Set(peer.availability))
         if !sharedSlots.isEmpty { score += 3 }
 
-        // Format overlap bonus
         if !Set(myProfile.preferredFormats).isDisjoint(with: Set(peer.preferredFormats)) {
             score += 1
         }
@@ -73,9 +69,6 @@ enum SkillMatchEngine {
             let fallback = peer.teachingSkills.first?.name ?? "Peer Skill"
             headline = "Explore \(fallback) (1 Credit)"
         }
-
-        // unused silence check for myTaughtCategories
-        _ = myTaughtCategories
 
         return SwapMatch(
             student: peer,
@@ -104,10 +97,11 @@ final class SkillSwapStore {
     var peers: [StudentProfile] = SampleData.peers
     var swaps: [SkillSwapSession] = SampleData.initialSwaps
     var helpBoard: [HelpRequestPost] = SampleData.initialHelpBoard
+    var skillJams: [SkillJamCircle] = SampleData.initialSkillJams
+    var rippleChain: [RippleLink] = SampleData.initialRippleChain
     var swapCredits: Int = 3
     var creditHistory: [CreditTransaction] = SampleData.initialTransactions
 
-    // Computed Impact Stats
     var completedSwaps: [SkillSwapSession] {
         swaps.filter { $0.status == .completed }
     }
@@ -125,8 +119,71 @@ final class SkillSwapStore {
     }
 
     var estimatedMoneySaved: Int {
-        // Avg private course/tutoring session ~$45 saved per peer exchange
         hoursExchanged * 45
+    }
+
+    var categoryImpactStats: [CategoryImpactStat] {
+        var counts: [SkillCategory: Int] = [
+            .coding: 2,
+            .design: 1,
+            .career: 1,
+            .media: 1
+        ]
+        for swap in swaps where swap.status == .completed || swap.status == .active {
+            counts[swap.skillToLearnCategory, default: 0] += 1
+        }
+        return SkillCategory.allCases.compactMap { cat in
+            let hrs = counts[cat, default: 0]
+            guard hrs > 0 else { return nil }
+            return CategoryImpactStat(category: cat, hours: hrs, estimatedSavings: hrs * 45)
+        }
+        .sorted { $0.hours > $1.hours }
+    }
+
+    var achievementBadges: [AchievementBadge] {
+        let totalCompleted = completedSwaps.count + myProfile.completedSwapsCount
+        let joinedJams = skillJams.filter(\.isJoined).count
+        let boardHelps = helpBoard.filter(\.isRespondedByMe).count
+        let masteredCards = swaps.flatMap(\.flashcards).filter(\.isMastered).count
+
+        return [
+            AchievementBadge(
+                id: "first_swap",
+                title: "Skill Sharer",
+                subtitle: "Complete 5 peer exchanges",
+                symbolName: "arrow.triangle.2.circlepath.circle.fill",
+                color: .indigo,
+                progress: totalCompleted,
+                target: 5
+            ),
+            AchievementBadge(
+                id: "ripple_maker",
+                title: "Ripple Maker",
+                subtitle: "Start a 4+ student pay-it-forward chain",
+                symbolName: "waveform.path.ecg.rectangle.fill",
+                color: .teal,
+                progress: rippleChain.count,
+                target: 4
+            ),
+            AchievementBadge(
+                id: "jam_host",
+                title: "Circle Connector",
+                subtitle: "Join or host 2 Skill Jams",
+                symbolName: "person.3.fill",
+                color: .orange,
+                progress: joinedJams,
+                target: 2
+            ),
+            AchievementBadge(
+                id: "studio_learner",
+                title: "Studio Scholar",
+                subtitle: "Master 3 Swap Studio flashcards",
+                symbolName: "rectangle.stack.badge.checkmark",
+                color: .green,
+                progress: masteredCards + boardHelps,
+                target: 3
+            )
+        ]
     }
 
     func rankedMatches(category: SkillCategory? = nil, searchText: String = "", mutualOnly: Bool = false) -> [SwapMatch] {
@@ -191,17 +248,18 @@ final class SkillSwapStore {
             )
         }
 
-        let milestones: [SwapMilestone] = isMutual
-            ? [
-                SwapMilestone(title: "Share starter notes or files", isDone: false),
-                SwapMilestone(title: "25-min learn \(skillToLearn.name)", isDone: false),
-                SwapMilestone(title: "25-min teach \(skillToTeach?.name ?? "your skill")", isDone: false)
-            ]
-            : [
-                SwapMilestone(title: "Share goals before meeting", isDone: false),
-                SwapMilestone(title: "45-min \(skillToLearn.name) session", isDone: false),
-                SwapMilestone(title: "Practice takeaway exercise", isDone: false)
-            ]
+        let milestones = LessonPlanner.generateMilestones(
+            learnSkill: skillToLearn.name,
+            teachSkill: skillToTeach?.name
+        )
+
+        let cards = skillToLearn.flashcards.isEmpty
+            ? LessonPlanner.buildFlashcards(
+                skillName: skillToLearn.name,
+                overview: skillToLearn.sessionOverview,
+                category: skillToLearn.category
+            )
+            : skillToLearn.flashcards
 
         let cleanNote = note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             ? "Hi \(peer.name)! Would love to swap skills for \(skillToLearn.name)."
@@ -228,7 +286,8 @@ final class SkillSwapStore {
                     text: cleanNote,
                     timestampLabel: "Just now"
                 )
-            ]
+            ],
+            flashcards: cards
         )
 
         swaps.insert(newSession, at: 0)
@@ -237,6 +296,13 @@ final class SkillSwapStore {
     func acceptSwap(_ swap: SkillSwapSession) {
         guard let idx = swaps.firstIndex(where: { $0.id == swap.id }) else { return }
         swaps[idx].status = .active
+        if swaps[idx].flashcards.isEmpty {
+            swaps[idx].flashcards = LessonPlanner.buildFlashcards(
+                skillName: swaps[idx].skillToLearn,
+                overview: swaps[idx].introNote,
+                category: swaps[idx].skillToLearnCategory
+            )
+        }
         swaps[idx].messages.append(
             SwapMessage(
                 senderIsMe: true,
@@ -254,7 +320,7 @@ final class SkillSwapStore {
             SwapMessage(
                 senderIsMe: false,
                 senderName: swaps[idx].peerName,
-                text: "Sounds great! I've confirmed our \(swaps[idx].scheduledSlot) session. Looking forward to it!",
+                text: "Confirmed our \(swaps[idx].scheduledSlot) session! Ready to launch Swap Studio whenever you are.",
                 timestampLabel: "Just now"
             )
         )
@@ -281,6 +347,25 @@ final class SkillSwapStore {
         guard let sIdx = swaps.firstIndex(where: { $0.id == swapId }),
               let mIdx = swaps[sIdx].milestones.firstIndex(where: { $0.id == milestoneId }) else { return }
         swaps[sIdx].milestones[mIdx].isDone.toggle()
+    }
+
+    func toggleFlashcardMastered(swapId: UUID, cardId: UUID) {
+        guard let sIdx = swaps.firstIndex(where: { $0.id == swapId }),
+              let cIdx = swaps[sIdx].flashcards.firstIndex(where: { $0.id == cardId }) else { return }
+        swaps[sIdx].flashcards[cIdx].isMastered.toggle()
+    }
+
+    func saveSketchSnapshot(swapId: UUID, summary: String) {
+        guard let sIdx = swaps.firstIndex(where: { $0.id == swapId }) else { return }
+        swaps[sIdx].sketchCount += 1
+        swaps[sIdx].messages.append(
+            SwapMessage(
+                senderIsMe: true,
+                senderName: myProfile.name,
+                text: "[Whiteboard Snapshot #\(swaps[sIdx].sketchCount)] \(summary)",
+                timestampLabel: "Now"
+            )
+        )
     }
 
     func sendMessage(swapId: UUID, text: String) {
@@ -311,7 +396,6 @@ final class SkillSwapStore {
 
         myProfile.completedSwapsCount += 1
 
-        // Teaching in a mutual swap earns +1 Swap Credit so students can learn even more skills!
         if swaps[idx].swapType == .mutual {
             swapCredits += 1
             creditHistory.insert(
@@ -323,18 +407,30 @@ final class SkillSwapStore {
                 ),
                 at: 0
             )
+            rippleChain.append(
+                RippleLink(
+                    fromName: myProfile.name,
+                    toName: swaps[idx].peerName,
+                    skillName: swaps[idx].skillToTeach ?? swaps[idx].skillToLearn,
+                    category: swaps[idx].skillToLearnCategory,
+                    stepLabel: "Step \(rippleChain.count + 1)"
+                )
+            )
         }
     }
 
     func addTeachingSkill(name: String, category: SkillCategory, proficiency: SkillProficiency, overview: String) {
         let cleanName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleanName.isEmpty else { return }
+        let keywords = LessonPlanner.extractFocusKeywords(from: "\(cleanName) \(overview)")
+        let topics = keywords.isEmpty ? ["Core Foundations", "Hands-On Practice", "Q&A"] : Array(keywords.prefix(3))
         let offering = SkillOffering(
             name: cleanName,
             category: category,
             proficiency: proficiency,
             sessionOverview: overview.isEmpty ? "Peer-led 45-minute practical walkthrough." : overview,
-            sampleTopics: ["Core Foundations", "Hands-On Practice", "Q&A"]
+            sampleTopics: topics,
+            flashcards: LessonPlanner.buildFlashcards(skillName: cleanName, overview: overview, category: category)
         )
         myProfile.teachingSkills.append(offering)
     }
@@ -392,11 +488,60 @@ final class SkillSwapStore {
         helpBoard.insert(post, at: 0)
     }
 
+    func toggleJoinJam(_ jam: SkillJamCircle) {
+        guard let idx = skillJams.firstIndex(where: { $0.id == jam.id }) else { return }
+        if skillJams[idx].isJoined {
+            skillJams[idx].isJoined = false
+            skillJams[idx].takenSeats = max(0, skillJams[idx].takenSeats - 1)
+        } else {
+            guard skillJams[idx].seatsRemaining > 0 else { return }
+            skillJams[idx].isJoined = true
+            skillJams[idx].takenSeats += 1
+        }
+    }
+
+    func createSkillJam(title: String, category: SkillCategory, format: SessionFormat, timeLabel: String, summary: String) {
+        let cleanTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !cleanTitle.isEmpty else { return }
+        let keywords = LessonPlanner.extractFocusKeywords(from: "\(cleanTitle) \(summary)")
+        let agenda = keywords.isEmpty
+            ? ["10m: Intros & goals", "25m: Hands-on practice", "10m: Peer feedback"]
+            : ["10m: \(keywords[0]) intro", "25m: Live group practice", "10m: Q&A & next steps"]
+
+        let jam = SkillJamCircle(
+            title: cleanTitle,
+            hostName: myProfile.name,
+            hostMajor: myProfile.major,
+            hostColorName: myProfile.avatarColorName,
+            category: category,
+            format: format,
+            timeLabel: timeLabel.isEmpty ? "This Weekend" : timeLabel,
+            maxSeats: 6,
+            takenSeats: 1,
+            isJoined: true,
+            summary: summary.isEmpty ? "Open peer circle—bring your curiosity!" : summary,
+            agenda: agenda
+        )
+        skillJams.insert(jam, at: 0)
+        swapCredits += 1
+        creditHistory.insert(
+            CreditTransaction(
+                title: "Hosted Jam: \(cleanTitle)",
+                subtitle: "Bonus for leading a free campus workshop",
+                delta: 1,
+                dateLabel: "Today"
+            ),
+            at: 0
+        )
+    }
+
     func resetDemoData() {
         myProfile = SampleData.starterProfile
         peers = SampleData.peers
         swaps = SampleData.initialSwaps
         helpBoard = SampleData.initialHelpBoard
+        skillJams = SampleData.initialSkillJams
+        rippleChain = SampleData.initialRippleChain
         swapCredits = 3
         creditHistory = SampleData.initialTransactions
         hasCompletedOnboarding = false

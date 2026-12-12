@@ -1,16 +1,18 @@
 # SkillSwap — Student Skill Exchange
 
-A SwiftUI App Playground (`.swiftpm`) built for the **Apple Swift Student Challenge**.
+An offline-first SwiftUI App Playground (`.swiftpm`) built for the **Apple Swift Student Challenge**.
 
 ## Problem Statement
-Students want to learn new skills but often cannot afford paid courses or tutoring. **SkillSwap** connects students to teach and learn directly from one another through **1-for-1 Mutual Swaps** and a zero-cost **Swap Credit** economy.
+Students want to learn new skills but often cannot afford paid courses or tutoring. **SkillSwap** transforms a campus into a zero-cost peer learning network where students trade skills through **1-for-1 Mutual Swaps**, **Swap Credits**, and **Campus Skill Jams**.
 
-## Features
-- **Interactive Onboarding & Skill Picker**: Choose skills you can teach and skills you want to learn to personalize matches immediately.
-- **Smart Peer Matching (`Discover`)**: Ranks students by mutual 1-for-1 swap compatibility, category filters, and search.
-- **Swap Proposals & Active Workspace (`Swaps`)**: Propose mutual or credit-based sessions, track session milestones, chat notes, and earn `+1` Swap Credit when completing a swap.
-- **Teach & Learn Board (`Board`)**: Post quick skill requests or offer peer help to earn credits.
-- **Impact & Credit Ledger (`Profile`)**: Track Swap Credits, hours exchanged, estimated course savings, and editable teaching/learning skills.
+## Innovations & Apple Frameworks
+- **Interactive Skill Constellation Graph (`SwiftUI Canvas`)**: Visualize yourself at the center of an orbital peer network where inner-orbit green links highlight 1-for-1 Mutual Swaps and outer links represent Credit Swaps.
+- **Live Swap Studio (`SwapStudioView`)**:
+  - **Fair Split-Timer**: Two-half session timer with tactile `.sensoryFeedback` role-switch cues so both students get equal teaching and learning time.
+  - **Interactive Sketch Whiteboard (`SwiftUI Canvas`)**: Draw UI wireframes, math graphs, or chord diagrams together and save snapshots straight into session notes.
+  - **On-Device NLP Recall Flashcards (`NaturalLanguage`)**: Uses Apple's `NLTagger` to extract key concepts and generate interactive flip-cards for each skill.
+- **Campus Skill Jams & Help Board (`Circles`)**: Join or host free small-group micro-workshops (`Skill Jams`) or answer peer help requests for `+1` Swap Credit.
+- **Impact Analytics & Pay-It-Forward Ripple (`Swift Charts`)**: Track estimated course fees saved, hours exchanged by discipline with `Charts`, unlock milestone badges, and watch your teaching ripple across majors.
 
 ## Opening the Project
 Open `SkillSwap.swiftpm` directly in **Xcode** or **Swift Playgrounds** (iOS 17+).

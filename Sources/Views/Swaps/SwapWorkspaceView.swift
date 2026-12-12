@@ -7,6 +7,7 @@ struct SwapWorkspaceView: View {
 
     @State private var draftMessage = ""
     @State private var showingCompleteSheet = false
+    @State private var showingStudio = false
     @State private var endorsementText = ""
 
     private var swap: SkillSwapSession? {
@@ -51,12 +52,16 @@ struct SwapWorkspaceView: View {
                 .sheet(isPresented: $showingCompleteSheet) {
                     completeSessionSheet(swap)
                 }
+                .fullScreenCover(isPresented: $showingStudio) {
+                    SwapStudioView(swapId: swap.id)
+                }
             } else {
                 ContentUnavailableView("Swap Not Found", systemImage: "questionmark.circle")
             }
         }
     }
 
+    @ViewBuilder
     private func sessionHeader(_ swap: SkillSwapSession) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
@@ -107,6 +112,41 @@ struct SwapWorkspaceView: View {
         }
         .padding(16)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+
+        if swap.status == .active {
+            Button {
+                showingStudio = true
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "wand.and.stars")
+                        .font(.title2)
+                        .foregroundStyle(.white)
+                        .frame(width: 44, height: 44)
+                        .background(.white.opacity(0.2), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Launch Live Swap Studio")
+                            .font(.headline)
+                            .foregroundStyle(.white)
+                        Text("Split Timer • Interactive Whiteboard • NLP Flashcards")
+                            .font(.caption)
+                            .foregroundStyle(.white.opacity(0.88))
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .foregroundStyle(.white.opacity(0.85))
+                }
+                .padding(14)
+                .background(
+                    LinearGradient(
+                        colors: [.indigo, .purple],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    in: RoundedRectangle(cornerRadius: 18, style: .continuous)
+                )
+            }
+            .buttonStyle(.plain)
+        }
     }
 
     private func milestonesCard(_ swap: SkillSwapSession) -> some View {

@@ -5,7 +5,14 @@ struct DiscoverView: View {
     @State private var selectedCategory: SkillCategory? = nil
     @State private var searchText: String = ""
     @State private var mutualOnly: Bool = false
-    @State private var selectedMatch: SwapMatch? = nil
+    @State private var selectedPeer: StudentProfile? = nil
+    @State private var viewMode: DiscoverMode = .list
+
+    enum DiscoverMode: String, CaseIterable, Identifiable {
+        case list = "List"
+        case graph = "Skill Graph"
+        var id: String { rawValue }
+    }
 
     private var matches: [SwapMatch] {
         store.rankedMatches(
@@ -31,7 +38,17 @@ struct DiscoverView: View {
 
                     filterBar
 
-                    allMatchesSection
+                    if viewMode == .graph && !matches.isEmpty {
+                        SkillConstellationView(
+                            myInitials: store.myProfile.initials,
+                            matches: matches,
+                            onSelectPeer: { peer in
+                                selectedPeer = peer
+                            }
+                        )
+                    } else {
+                        allMatchesSection
+                    }
                 }
                 .padding(.vertical, 12)
             }
@@ -43,8 +60,8 @@ struct DiscoverView: View {
                     CreditPillButton(credits: store.swapCredits)
                 }
             }
-            .navigationDestination(item: $selectedMatch) { match in
-                StudentDetailView(peer: match.student)
+            .navigationDestination(item: $selectedPeer) { peer in
+                StudentDetailView(peer: peer)
             }
         }
     }
@@ -91,7 +108,7 @@ struct DiscoverView: View {
                 HStack(spacing: 12) {
                     ForEach(mutualSpotlight) { match in
                         Button {
-                            selectedMatch = match
+                            selectedPeer = match.student
                         } label: {
                             MutualSpotlightCard(match: match)
                         }
@@ -123,7 +140,7 @@ struct DiscoverView: View {
 
             HStack {
                 Toggle(isOn: $mutualOnly.animation(.snappy)) {
-                    Label("Mutual 1-for-1 Swaps Only", systemImage: "arrow.left.arrow.right.circle.fill")
+                    Label("Mutual 1-for-1 Swaps", systemImage: "arrow.left.arrow.right.circle.fill")
                         .font(.subheadline.weight(.medium))
                 }
                 .tint(.green)
@@ -131,6 +148,14 @@ struct DiscoverView: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
             .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .padding(.horizontal)
+
+            Picker("View Mode", selection: $viewMode.animation(.snappy)) {
+                ForEach(DiscoverMode.allCases) { mode in
+                    Text(mode.rawValue).tag(mode)
+                }
+            }
+            .pickerStyle(.segmented)
             .padding(.horizontal)
         }
     }
@@ -151,7 +176,7 @@ struct DiscoverView: View {
             } else {
                 ForEach(matches) { match in
                     Button {
-                        selectedMatch = match
+                        selectedPeer = match.student
                     } label: {
                         StudentMatchCard(match: match)
                     }
@@ -184,16 +209,6 @@ struct DiscoverView: View {
             .foregroundStyle(isSelected ? .white : .primary)
         }
         .buttonStyle(.plain)
-    }
-}
-
-extension SwapMatch: Hashable {
-    static func == (lhs: SwapMatch, rhs: SwapMatch) -> Bool {
-        lhs.id == rhs.id && lhs.matchScore == rhs.matchScore && lhs.isMutualSwap == rhs.isMutualSwap
-    }
-
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
     }
 }
 

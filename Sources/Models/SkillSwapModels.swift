@@ -62,6 +62,13 @@ enum SessionFormat: String, CaseIterable, Identifiable, Codable, Hashable {
     }
 }
 
+struct FlashcardItem: Identifiable, Codable, Hashable {
+    var id: UUID = UUID()
+    var prompt: String
+    var answer: String
+    var isMastered: Bool = false
+}
+
 struct SkillOffering: Identifiable, Codable, Hashable {
     var id: UUID = UUID()
     var name: String
@@ -69,6 +76,7 @@ struct SkillOffering: Identifiable, Codable, Hashable {
     var proficiency: SkillProficiency
     var sessionOverview: String
     var sampleTopics: [String]
+    var flashcards: [FlashcardItem] = []
 }
 
 struct LearningGoal: Identifiable, Codable, Hashable {
@@ -105,7 +113,7 @@ struct StudentProfile: Identifiable, Codable, Hashable {
     }
 }
 
-struct SwapMatch: Identifiable {
+struct SwapMatch: Identifiable, Hashable {
     var id: UUID { student.id }
     let student: StudentProfile
     let theyTeachYouWant: [SkillOffering]
@@ -158,6 +166,8 @@ struct SkillSwapSession: Identifiable, Codable, Hashable {
     var introNote: String
     var milestones: [SwapMilestone]
     var messages: [SwapMessage]
+    var flashcards: [FlashcardItem] = []
+    var sketchCount: Int = 0
     var endorsementLeft: String?
 
     var peerInitials: String {
@@ -190,6 +200,65 @@ struct HelpRequestPost: Identifiable, Codable, Hashable {
 
     var authorColor: Color {
         ColorPalette.color(named: authorColorName)
+    }
+}
+
+struct SkillJamCircle: Identifiable, Codable, Hashable {
+    var id: UUID = UUID()
+    var title: String
+    var hostName: String
+    var hostMajor: String
+    var hostColorName: String
+    var category: SkillCategory
+    var format: SessionFormat
+    var timeLabel: String
+    var maxSeats: Int
+    var takenSeats: Int
+    var isJoined: Bool
+    var summary: String
+    var agenda: [String]
+
+    var hostInitials: String {
+        let parts = hostName.split(separator: " ")
+        return String(parts.prefix(2).compactMap { $0.first })
+    }
+
+    var hostColor: Color {
+        ColorPalette.color(named: hostColorName)
+    }
+
+    var seatsRemaining: Int {
+        max(0, maxSeats - takenSeats)
+    }
+}
+
+struct RippleLink: Identifiable, Codable, Hashable {
+    var id: UUID = UUID()
+    var fromName: String
+    var toName: String
+    var skillName: String
+    var category: SkillCategory
+    var stepLabel: String
+}
+
+struct CategoryImpactStat: Identifiable {
+    var id: SkillCategory { category }
+    let category: SkillCategory
+    let hours: Int
+    let estimatedSavings: Int
+}
+
+struct AchievementBadge: Identifiable {
+    let id: String
+    let title: String
+    let subtitle: String
+    let symbolName: String
+    let color: Color
+    let progress: Int
+    let target: Int
+
+    var isUnlocked: Bool {
+        progress >= target
     }
 }
 

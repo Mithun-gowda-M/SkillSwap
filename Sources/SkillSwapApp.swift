@@ -36,7 +36,7 @@ struct MainTabView: View {
 
             BoardView()
                 .tabItem {
-                    Label("Board", systemImage: "hands.sparkles")
+                    Label("Circles", systemImage: "person.3.sequence.fill")
                 }
 
             ProfileView()

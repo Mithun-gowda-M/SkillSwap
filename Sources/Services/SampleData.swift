@@ -355,7 +355,12 @@ enum SampleData {
                     text: "Awesome! I also put together a quick SwiftUI card starter for your portfolio.",
                     timestampLabel: "10:22 AM"
                 )
-            ]
+            ],
+            flashcards: LessonPlanner.buildFlashcards(
+                skillName: "Figma UI Design",
+                overview: "Auto-layout, component libraries, and mobile spacing rules.",
+                category: .design
+            )
         ),
         SkillSwapSession(
             id: UUID(uuidString: "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb")!,
@@ -505,5 +510,95 @@ enum SampleData {
         ("Public Speaking", .career),
         ("Japanese Basics", .languages),
         ("SQL & Data Charts", .coding)
+    ]
+
+    static let initialSkillJams: [SkillJamCircle] = [
+        SkillJamCircle(
+            title: "Design-to-SwiftUI Portfolio Jam",
+            hostName: "Maya Lin",
+            hostMajor: "Interaction Design",
+            hostColorName: "pink",
+            category: .design,
+            format: .studentCafe,
+            timeLabel: "Thu 5:30 PM",
+            maxSeats: 6,
+            takenSeats: 4,
+            isJoined: false,
+            summary: "Bring a rough app idea—sketch it in Figma during the first 25 mins, then pair up to prototype it in SwiftUI.",
+            agenda: ["10m: Layout critique", "20m: Figma Auto Layout sprint", "20m: SwiftUI live build"]
+        ),
+        SkillJamCircle(
+            title: "Acoustic Campfire Chords Circle",
+            hostName: "Mateo Silva",
+            hostMajor: "Music & Economics",
+            hostColorName: "orange",
+            category: .music,
+            format: .studyLounge,
+            timeLabel: "Sat 2:00 PM",
+            maxSeats: 8,
+            takenSeats: 5,
+            isJoined: false,
+            summary: "Beginner-friendly group session covering 4 universal chords—spare guitars provided!",
+            agenda: ["10m: Tuning & posture", "25m: G-C-D-Em transitions", "15m: Group sing-along"]
+        ),
+        SkillJamCircle(
+            title: "Calculus II Exam Survival Lab",
+            hostName: "Priya Nair",
+            hostMajor: "Applied Mathematics",
+            hostColorName: "blue",
+            category: .academics,
+            format: .campusLibrary,
+            timeLabel: "Fri 3:00 PM",
+            maxSeats: 10,
+            takenSeats: 7,
+            isJoined: false,
+            summary: "Visual intuition for integration by parts and Taylor series—no boring memorization.",
+            agenda: ["15m: Integration patterns", "20m: Whiteboard drills", "15m: Mock quiz review"]
+        ),
+        SkillJamCircle(
+            title: "3-Minute Hackathon Pitch Clinic",
+            hostName: "Chloe Park",
+            hostMajor: "Communications",
+            hostColorName: "mint",
+            category: .career,
+            format: .videoCall,
+            timeLabel: "Sun 6:00 PM",
+            maxSeats: 6,
+            takenSeats: 3,
+            isJoined: true,
+            summary: "Practice your demo story in front of supportive peers and sharpen your opening hook.",
+            agenda: ["10m: Hook frameworks", "30m: Live 3-min pitches", "10m: Peer feedback"]
+        )
+    ]
+
+    static let initialRippleChain: [RippleLink] = [
+        RippleLink(
+            fromName: "Alex Rivera",
+            toName: "Chloe Park",
+            skillName: "Python Debugging",
+            category: .coding,
+            stepLabel: "Step 1"
+        ),
+        RippleLink(
+            fromName: "Chloe Park",
+            toName: "Noah Takahashi",
+            skillName: "Thesis Pitch Polish",
+            category: .career,
+            stepLabel: "Step 2"
+        ),
+        RippleLink(
+            fromName: "Noah Takahashi",
+            toName: "Priya Nair",
+            skillName: "SQL Data Charts",
+            category: .coding,
+            stepLabel: "Step 3"
+        ),
+        RippleLink(
+            fromName: "Priya Nair",
+            toName: "Mateo Silva",
+            skillName: "Regression Math",
+            category: .academics,
+            stepLabel: "Step 4"
+        )
     ]
 }
