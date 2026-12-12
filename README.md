@@ -6,6 +6,7 @@ An offline-first SwiftUI App Playground (`.swiftpm`) built for the **Apple Swift
 Students want to learn new skills but often cannot afford paid courses or tutoring. **SkillSwap** transforms a campus into a zero-cost peer learning network where students trade skills through **1-for-1 Mutual Swaps**, **Time-Credit Escrow**, and **Campus Skill Jams**.
 
 ## Innovations & Apple Frameworks
+- **Student Login, Sign-Up & Home Hub (`ContentView` / `LoginView` / `HomeView`)**: Clean student Login/Sign-Up screen (plus one-tap demo access for Swift Student Challenge judges) leading into a 2×2 **Home** dashboard (`Learn`, `Teach`, `Swap`, `Session`).
 - **Interactive Skill Constellation Graph (`SwiftUI Canvas`)**: Visualize yourself at the center of an orbital peer network where inner-orbit green curves highlight 1-for-1 Mutual Swaps and outer dashed arcs represent Credit Swaps.
 - **Live Swap Studio (`SwapStudioView`)**:
   - **Fair Split-Timer**: Two-half session timer with circular progress ring and `.sensoryFeedback` cues so both students get equal teaching and learning time.

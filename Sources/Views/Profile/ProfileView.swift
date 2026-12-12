@@ -172,7 +172,15 @@ struct ProfileView: View {
                     store.hasCompletedOnboarding = false
                 }
             } label: {
-                Label("Replay Intro & Skill Picker", systemImage: "play.circle")
+                Label("Replay Skill Picker", systemImage: "play.circle")
+            }
+
+            Button {
+                withAnimation {
+                    store.signOut()
+                }
+            } label: {
+                Label("Back to Login Screen", systemImage: "rectangle.portrait.and.arrow.right")
             }
 
             Button(role: .destructive) {
@@ -202,7 +210,7 @@ struct ProfileView: View {
     }
 }
 
-private struct AddTeachingSkillSheet: View {
+struct AddTeachingSkillSheet: View {
     @Environment(SkillSwapStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 

@@ -90,10 +90,22 @@ enum SkillMatchEngine {
     }
 }
 
+enum AppTab: Int, Hashable {
+    case home = 0
+    case discover = 1
+    case swaps = 2
+    case circles = 3
+    case profile = 4
+}
+
 @MainActor
 @Observable
 final class SkillSwapStore {
+    var isAuthenticated: Bool = false
     var hasCompletedOnboarding: Bool = false
+    var selectedTab: AppTab = .home
+    var discoverDefaultToGraph: Bool = false
+    var studentEmail: String = "alex.rivera@university.edu"
     var myProfile: StudentProfile = SampleData.starterProfile
     var peers: [StudentProfile] = SampleData.peers
     var swaps: [SkillSwapSession] = SampleData.initialSwaps
@@ -561,6 +573,51 @@ final class SkillSwapStore {
         )
     }
 
+    func login(email: String, password: String) {
+        let trimmedEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmedEmail.isEmpty {
+            studentEmail = trimmedEmail
+            let usernamePart = trimmedEmail.split(separator: "@").first.map(String.init) ?? "Student"
+            if trimmedEmail.lowercased() != "alex.rivera@university.edu" && myProfile.name == SampleData.starterProfile.name {
+                let cleanName = usernamePart
+                    .replacingOccurrences(of: ".", with: " ")
+                    .replacingOccurrences(of: "_", with: " ")
+                    .capitalized
+                if !cleanName.isEmpty {
+                    myProfile.name = cleanName
+                }
+            }
+        }
+        isAuthenticated = true
+        hasCompletedOnboarding = true
+        selectedTab = .home
+    }
+
+    func signUp(name: String, email: String, major: String) {
+        let cleanName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanMajor = major.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !cleanName.isEmpty { myProfile.name = cleanName }
+        if !cleanEmail.isEmpty { studentEmail = cleanEmail }
+        if !cleanMajor.isEmpty { myProfile.major = cleanMajor }
+        isAuthenticated = true
+        hasCompletedOnboarding = false
+        selectedTab = .home
+    }
+
+    func signInAsDemoStudent() {
+        studentEmail = "alex.rivera@university.edu"
+        myProfile = SampleData.starterProfile
+        isAuthenticated = true
+        hasCompletedOnboarding = true
+        selectedTab = .home
+    }
+
+    func signOut() {
+        isAuthenticated = false
+        selectedTab = .home
+    }
+
     func resetDemoData() {
         myProfile = SampleData.starterProfile
         peers = SampleData.peers
@@ -571,7 +628,9 @@ final class SkillSwapStore {
         swapCredits = 3
         escrowedCredits = 0
         creditHistory = SampleData.initialTransactions
+        isAuthenticated = false
         hasCompletedOnboarding = false
+        selectedTab = .home
         try? Tips.resetDatastore()
     }
 }

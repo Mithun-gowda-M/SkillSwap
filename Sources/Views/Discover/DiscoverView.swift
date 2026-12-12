@@ -66,6 +66,12 @@ struct DiscoverView: View {
             .navigationDestination(item: $selectedPeer) { peer in
                 StudentDetailView(peer: peer)
             }
+            .onAppear {
+                viewMode = store.discoverDefaultToGraph ? .graph : .list
+            }
+            .onChange(of: store.discoverDefaultToGraph) { _, useGraph in
+                viewMode = useGraph ? .graph : .list
+            }
         }
     }
 
