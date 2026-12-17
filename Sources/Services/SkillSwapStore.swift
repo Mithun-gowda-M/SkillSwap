@@ -101,6 +101,22 @@ enum AppTab: Int, Hashable {
 @MainActor
 @Observable
 final class SkillSwapStore {
+    private struct PersistedState: Codable {
+        var isAuthenticated: Bool
+        var hasCompletedOnboarding: Bool
+        var studentEmail: String
+        var myProfile: StudentProfile
+        var swaps: [SkillSwapSession]
+        var helpBoard: [HelpRequestPost]
+        var skillJams: [SkillJamCircle]
+        var rippleChain: [RippleLink]
+        var swapCredits: Int
+        var escrowedCredits: Int
+        var creditHistory: [CreditTransaction]
+    }
+
+    private let persistenceKey: String?
+
     var isAuthenticated: Bool = false
     var hasCompletedOnboarding: Bool = false
     var selectedTab: AppTab = .home
@@ -115,6 +131,11 @@ final class SkillSwapStore {
     var swapCredits: Int = 3
     var escrowedCredits: Int = 0
     var creditHistory: [CreditTransaction] = SampleData.initialTransactions
+
+    init(persistenceKey: String? = "skillswap_persisted_state_v1") {
+        self.persistenceKey = persistenceKey
+        loadState()
+    }
 
     var completedSwaps: [SkillSwapSession] {
         swaps.filter { $0.status == .completed }
@@ -237,6 +258,13 @@ final class SkillSwapStore {
         swapCredits > 0
     }
 
+    func activeOrPendingSwap(with peerId: UUID) -> SkillSwapSession? {
+        swaps.first {
+            $0.peerId == peerId &&
+            ($0.status == .active || $0.status == .pendingIncoming || $0.status == .pendingOutgoing)
+        }
+    }
+
     func proposeSwap(
         to peer: StudentProfile,
         skillToLearn: SkillOffering,
@@ -307,6 +335,7 @@ final class SkillSwapStore {
         )
 
         swaps.insert(newSession, at: 0)
+        saveState()
     }
 
     func acceptSwap(_ swap: SkillSwapSession) {
@@ -327,6 +356,7 @@ final class SkillSwapStore {
                 timestampLabel: "Just now"
             )
         )
+        saveState()
     }
 
     func simulatePeerAccept(_ swap: SkillSwapSession) {
@@ -340,6 +370,7 @@ final class SkillSwapStore {
                 timestampLabel: "Just now"
             )
         )
+        saveState()
     }
 
     func declineSwap(_ swap: SkillSwapSession) {
@@ -359,23 +390,27 @@ final class SkillSwapStore {
             )
         }
         swaps[idx].status = .declined
+        saveState()
     }
 
     func toggleCampusCheckIn(swapId: UUID) {
         guard let idx = swaps.firstIndex(where: { $0.id == swapId }) else { return }
         swaps[idx].isCampusCheckedIn.toggle()
+        saveState()
     }
 
     func toggleMilestone(swapId: UUID, milestoneId: UUID) {
         guard let sIdx = swaps.firstIndex(where: { $0.id == swapId }),
               let mIdx = swaps[sIdx].milestones.firstIndex(where: { $0.id == milestoneId }) else { return }
         swaps[sIdx].milestones[mIdx].isDone.toggle()
+        saveState()
     }
 
     func toggleFlashcardMastered(swapId: UUID, cardId: UUID) {
         guard let sIdx = swaps.firstIndex(where: { $0.id == swapId }),
               let cIdx = swaps[sIdx].flashcards.firstIndex(where: { $0.id == cardId }) else { return }
         swaps[sIdx].flashcards[cIdx].isMastered.toggle()
+        saveState()
     }
 
     func saveSketchSnapshot(swapId: UUID, summary: String) {
@@ -389,9 +424,10 @@ final class SkillSwapStore {
                 timestampLabel: "Now"
             )
         )
+        saveState()
     }
 
-    func sendMessage(swapId: UUID, text: String) {
+    func sendMessage(swapId: UUID, text: String, simulateReply: Bool = true) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty,
               let idx = swaps.firstIndex(where: { $0.id == swapId }) else { return }
@@ -403,6 +439,28 @@ final class SkillSwapStore {
                 timestampLabel: "Now"
             )
         )
+        let peerName = swaps[idx].peerName
+        let skillName = swaps[idx].skillToLearn
+        saveState()
+
+        if simulateReply {
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .milliseconds(700))
+                guard let self,
+                      let currentIdx = self.swaps.firstIndex(where: { $0.id == swapId }),
+                      self.swaps[currentIdx].status == .active else { return }
+                let first = peerName.split(separator: " ").first.map(String.init) ?? peerName
+                self.swaps[currentIdx].messages.append(
+                    SwapMessage(
+                        senderIsMe: false,
+                        senderName: peerName,
+                        text: "Got it! Let's jump into \(skillName) in Swap Studio whenever you're ready, \(first) is set.",
+                        timestampLabel: "Now"
+                    )
+                )
+                self.saveState()
+            }
+        }
     }
 
     func completeSwap(_ swap: SkillSwapSession, endorsement: String, behavioralTags: [String] = []) {
@@ -455,6 +513,21 @@ final class SkillSwapStore {
                 )
             )
         }
+        saveState()
+    }
+
+    func updateProfile(name: String, major: String, year: String, university: String, bio: String) {
+        let cleanName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanMajor = major.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanYear = year.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanUni = university.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanBio = bio.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !cleanName.isEmpty { myProfile.name = cleanName }
+        if !cleanMajor.isEmpty { myProfile.major = cleanMajor }
+        if !cleanYear.isEmpty { myProfile.year = cleanYear }
+        if !cleanUni.isEmpty { myProfile.university = cleanUni }
+        if !cleanBio.isEmpty { myProfile.bio = cleanBio }
+        saveState()
     }
 
     func addTeachingSkill(name: String, category: SkillCategory, proficiency: SkillProficiency, overview: String) {
@@ -471,10 +544,12 @@ final class SkillSwapStore {
             flashcards: LessonPlanner.buildFlashcards(skillName: cleanName, overview: overview, category: category)
         )
         myProfile.teachingSkills.append(offering)
+        saveState()
     }
 
     func removeTeachingSkill(_ skill: SkillOffering) {
         myProfile.teachingSkills.removeAll { $0.id == skill.id }
+        saveState()
     }
 
     func addLearningGoal(name: String, category: SkillCategory, reason: String) {
@@ -486,10 +561,12 @@ final class SkillSwapStore {
             whyLearning: reason.isEmpty ? "Curious to build this skill with a peer mentor." : reason
         )
         myProfile.learningGoals.append(goal)
+        saveState()
     }
 
     func removeLearningGoal(_ goal: LearningGoal) {
         myProfile.learningGoals.removeAll { $0.id == goal.id }
+        saveState()
     }
 
     func respondToHelpPost(_ post: HelpRequestPost) {
@@ -506,6 +583,7 @@ final class SkillSwapStore {
             ),
             at: 0
         )
+        saveState()
     }
 
     func createHelpPost(neededSkill: String, category: SkillCategory, offeredSkill: String, urgency: String, details: String) {
@@ -524,6 +602,7 @@ final class SkillSwapStore {
             isPostedByMe: true
         )
         helpBoard.insert(post, at: 0)
+        saveState()
     }
 
     func toggleJoinJam(_ jam: SkillJamCircle) {
@@ -536,6 +615,7 @@ final class SkillSwapStore {
             skillJams[idx].isJoined = true
             skillJams[idx].takenSeats += 1
         }
+        saveState()
     }
 
     func createSkillJam(title: String, category: SkillCategory, format: SessionFormat, timeLabel: String, summary: String) {
@@ -571,6 +651,7 @@ final class SkillSwapStore {
             ),
             at: 0
         )
+        saveState()
     }
 
     func login(email: String, password: String) {
@@ -591,6 +672,7 @@ final class SkillSwapStore {
         isAuthenticated = true
         hasCompletedOnboarding = true
         selectedTab = .home
+        saveState()
     }
 
     func signUp(name: String, email: String, major: String) {
@@ -603,6 +685,7 @@ final class SkillSwapStore {
         isAuthenticated = true
         hasCompletedOnboarding = false
         selectedTab = .home
+        saveState()
     }
 
     func signInAsDemoStudent() {
@@ -611,11 +694,13 @@ final class SkillSwapStore {
         isAuthenticated = true
         hasCompletedOnboarding = true
         selectedTab = .home
+        saveState()
     }
 
     func signOut() {
         isAuthenticated = false
         selectedTab = .home
+        saveState()
     }
 
     func resetDemoData() {
@@ -631,6 +716,48 @@ final class SkillSwapStore {
         isAuthenticated = false
         hasCompletedOnboarding = false
         selectedTab = .home
+        if let persistenceKey {
+            UserDefaults.standard.removeObject(forKey: persistenceKey)
+        }
         try? Tips.resetDatastore()
+    }
+
+    func saveState() {
+        guard let persistenceKey else { return }
+        let snapshot = PersistedState(
+            isAuthenticated: isAuthenticated,
+            hasCompletedOnboarding: hasCompletedOnboarding,
+            studentEmail: studentEmail,
+            myProfile: myProfile,
+            swaps: swaps,
+            helpBoard: helpBoard,
+            skillJams: skillJams,
+            rippleChain: rippleChain,
+            swapCredits: swapCredits,
+            escrowedCredits: escrowedCredits,
+            creditHistory: creditHistory
+        )
+        if let data = try? JSONEncoder().encode(snapshot) {
+            UserDefaults.standard.set(data, forKey: persistenceKey)
+        }
+    }
+
+    private func loadState() {
+        guard let persistenceKey,
+              let data = UserDefaults.standard.data(forKey: persistenceKey),
+              let snapshot = try? JSONDecoder().decode(PersistedState.self, from: data) else {
+            return
+        }
+        isAuthenticated = snapshot.isAuthenticated
+        hasCompletedOnboarding = snapshot.hasCompletedOnboarding
+        studentEmail = snapshot.studentEmail
+        myProfile = snapshot.myProfile
+        swaps = snapshot.swaps
+        helpBoard = snapshot.helpBoard
+        skillJams = snapshot.skillJams
+        rippleChain = snapshot.rippleChain
+        swapCredits = snapshot.swapCredits
+        escrowedCredits = snapshot.escrowedCredits
+        creditHistory = snapshot.creditHistory
     }
 }

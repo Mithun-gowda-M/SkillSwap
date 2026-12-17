@@ -4,6 +4,7 @@ struct ProfileView: View {
     @Environment(SkillSwapStore.self) private var store
     @State private var showingAddTeachSheet = false
     @State private var showingAddLearnSheet = false
+    @State private var showingEditProfileSheet = false
 
     var body: some View {
         NavigationStack {
@@ -16,11 +17,21 @@ struct ProfileView: View {
                 demoControlsSection
             }
             .navigationTitle("My Profile")
+            .toolbar {
+                ToolbarItem(placement: .adaptiveTrailing) {
+                    Button("Edit") {
+                        showingEditProfileSheet = true
+                    }
+                }
+            }
             .sheet(isPresented: $showingAddTeachSheet) {
                 AddTeachingSkillSheet()
             }
             .sheet(isPresented: $showingAddLearnSheet) {
                 AddLearningGoalSheet()
+            }
+            .sheet(isPresented: $showingEditProfileSheet) {
+                EditProfileSheet()
             }
         }
     }
@@ -93,6 +104,13 @@ struct ProfileView: View {
                     }
                     Spacer()
                 }
+                .contextMenu {
+                    Button(role: .destructive) {
+                        store.removeTeachingSkill(skill)
+                    } label: {
+                        Label("Remove Skill", systemImage: "trash")
+                    }
+                }
             }
             .onDelete { offsets in
                 for index in offsets {
@@ -126,6 +144,13 @@ struct ProfileView: View {
                         Text(goal.whyLearning)
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                    }
+                }
+                .contextMenu {
+                    Button(role: .destructive) {
+                        store.removeLearningGoal(goal)
+                    } label: {
+                        Label("Remove Goal", systemImage: "trash")
                     }
                 }
             }
@@ -207,6 +232,62 @@ struct ProfileView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
         .background(color.opacity(0.10), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+}
+
+struct EditProfileSheet: View {
+    @Environment(SkillSwapStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var name = ""
+    @State private var major = ""
+    @State private var year = ""
+    @State private var university = ""
+    @State private var bio = ""
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Student Details") {
+                    TextField("Full Name", text: $name)
+                    TextField("Major", text: $major)
+                    TextField("Year (e.g., Sophomore)", text: $year)
+                    TextField("University", text: $university)
+                }
+                Section("Bio") {
+                    TextField("Tell peers what you're excited to learn or teach", text: $bio, axis: .vertical)
+                        .lineLimit(3...5)
+                }
+            }
+            .navigationTitle("Edit Profile")
+            .inlineNavigationTitle()
+            .macSheetFrame()
+            .onAppear {
+                name = store.myProfile.name
+                major = store.myProfile.major
+                year = store.myProfile.year
+                university = store.myProfile.university
+                bio = store.myProfile.bio
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        store.updateProfile(
+                            name: name,
+                            major: major,
+                            year: year,
+                            university: university,
+                            bio: bio
+                        )
+                        dismiss()
+                    }
+                    .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+            }
+        }
     }
 }
 

@@ -16,6 +16,7 @@ Students want to learn new skills but often cannot afford paid courses or tutori
 - **Verified Skill Proof Micro-Credentials (`SkillProofView`)**: Completed swaps generate shareable peer credential cards featuring milestones, mastered cards, and qualitative behavioral endorsement tags (*Patient Mentor*, *Visual Explainer*, *Hands-On Practice*).
 - **Contextual Discovery (`TipKit`)**: Built-in `TipKit` popovers help first-time judges and students discover the Skill Graph, Escrow, and Live Swap Studio effortlessly.
 - **Campus Skill Jams & Impact Analytics (`Swift Charts`)**: Join or host free micro-workshops (`Skill Jams`), visualize hours exchanged by discipline with `Charts`, unlock milestone badges, and track the **Pay-It-Forward Ripple Chain**.
+- **Offline Persistence & Automated Tests (`UserDefaults` + `XCTest`)**: Saves skills, credits, escrow state, swaps, and profile edits locally across launches, backed by `SkillSwapTests` covering matching, escrow, NLP planning, and persistence.
 
 ## Compatibility & Opening the Project
 - **macOS (Apple Silicon & Intel, macOS 14.0+):** Open `SkillSwap.swiftpm` in **Xcode** and select **SkillSwapMac** (`My Mac`) or **SkillSwap** (`My Mac (Mac Catalyst)` / `My Mac (Designed for iPad)`).

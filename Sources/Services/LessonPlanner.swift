@@ -29,15 +29,17 @@ enum LessonPlanner {
 
     static func suggestCategory(for skillText: String) -> SkillCategory {
         let lower = skillText.lowercased()
-        if lower.contains("swift") || lower.contains("python") || lower.contains("code") || lower.contains("sql") || lower.contains("react") || lower.contains("app") {
+        let tokens = Set(lower.components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty })
+
+        if lower.contains("swift") || lower.contains("python") || lower.contains("code") || lower.contains("react") || tokens.contains("sql") || tokens.contains("app") || tokens.contains("java") {
             return .coding
-        } else if lower.contains("figma") || lower.contains("design") || lower.contains("ui") || lower.contains("ux") || lower.contains("sketch") {
+        } else if lower.contains("figma") || lower.contains("design") || lower.contains("sketch") || tokens.contains("ui") || tokens.contains("ux") {
             return .design
-        } else if lower.contains("guitar") || lower.contains("piano") || lower.contains("music") || lower.contains("audio") || lower.contains("sing") {
+        } else if lower.contains("guitar") || lower.contains("piano") || lower.contains("music") || lower.contains("audio") || lower.contains("sing") || lower.contains("chord") {
             return .music
         } else if lower.contains("spanish") || lower.contains("japanese") || lower.contains("french") || lower.contains("language") {
             return .languages
-        } else if lower.contains("calc") || lower.contains("math") || lower.contains("algebra") || lower.contains("physics") || lower.contains("bio") {
+        } else if lower.contains("calc") || lower.contains("math") || lower.contains("algebra") || lower.contains("physics") || tokens.contains("bio") || lower.contains("biology") {
             return .academics
         } else if lower.contains("video") || lower.contains("photo") || lower.contains("film") || lower.contains("edit") {
             return .media

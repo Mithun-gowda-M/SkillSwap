@@ -46,6 +46,21 @@ struct OnboardingView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+            HStack(spacing: 8) {
+                ForEach(0..<3, id: \.self) { index in
+                    Button {
+                        withAnimation(.snappy) { currentPage = index }
+                    } label: {
+                        Capsule()
+                            .fill(currentPage == index ? Color.indigo : Color.secondary.opacity(0.3))
+                            .frame(width: currentPage == index ? 22 : 8, height: 8)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Page \(index + 1) of 3")
+                }
+            }
+            .padding(.bottom, 10)
             #endif
 
             bottomControls
@@ -273,6 +288,7 @@ struct OnboardingView: View {
         withAnimation(.spring(duration: 0.4)) {
             store.hasCompletedOnboarding = true
         }
+        store.saveState()
     }
 }
 

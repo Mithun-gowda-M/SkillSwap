@@ -8,6 +8,7 @@ struct LoginView: View {
     @State private var major = "Computer Science"
     @State private var email = ""
     @State private var password = ""
+    @State private var showPassword = false
 
     private var isFormValid: Bool {
         let hasEmail = !email.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -99,12 +100,27 @@ struct LoginView: View {
             )
             .emailInputStyle()
 
-            inputField(
-                title: "Password",
-                symbol: "lock.fill",
-                text: $password,
-                isSecure: true
-            )
+            HStack(spacing: 10) {
+                Image(systemName: "lock.fill")
+                    .foregroundStyle(.indigo)
+                    .frame(width: 20)
+                if showPassword {
+                    TextField("Password", text: $password)
+                } else {
+                    SecureField("Password", text: $password)
+                }
+                Button {
+                    showPassword.toggle()
+                } label: {
+                    Image(systemName: showPassword ? "eye.slash" : "eye")
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(showPassword ? "Hide password" : "Show password")
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .background(AppSurface.subtleBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
             Button {
                 withAnimation(.spring) {

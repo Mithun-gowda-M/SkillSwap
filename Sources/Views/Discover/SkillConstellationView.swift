@@ -130,6 +130,8 @@ struct SkillConstellationView: View {
             }
             .frame(height: 360)
             .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("Skill Constellation graph with \(matches.filter(\.isMutualSwap).count) mutual swaps and \(matches.filter { !$0.isMutualSwap }.count) credit swaps")
             .padding(.horizontal)
 
             if let selectedMatch {

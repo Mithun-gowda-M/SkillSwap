@@ -40,6 +40,11 @@ let package = Package(
         .executableTarget(
             name: "AppModule",
             path: "Sources"
+        ),
+        .testTarget(
+            name: "AppModuleTests",
+            dependencies: ["AppModule"],
+            path: "Tests"
         )
     ]
 )

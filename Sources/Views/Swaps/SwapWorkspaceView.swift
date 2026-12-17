@@ -34,6 +34,26 @@ struct SwapWorkspaceView: View {
                 .background(AppSurface.groupedBackground)
                 .navigationTitle("Swap Workspace")
                 .inlineNavigationTitle()
+                .toolbar {
+                    if swap.status == .active {
+                        ToolbarItem(placement: .adaptiveTrailing) {
+                            Menu {
+                                Button(role: .destructive) {
+                                    store.declineSwap(swap)
+                                    dismiss()
+                                } label: {
+                                    Label(
+                                        swap.isEscrowLocked ? "Cancel Swap & Refund Escrow" : "Cancel Active Swap",
+                                        systemImage: "xmark.circle"
+                                    )
+                                }
+                            } label: {
+                                Image(systemName: "ellipsis.circle")
+                            }
+                            .accessibilityLabel("Swap options")
+                        }
+                    }
+                }
                 .safeAreaInset(edge: .bottom) {
                     if swap.status == .active {
                         VStack(spacing: 0) {

@@ -11,10 +11,18 @@ struct StudentDetailView: View {
         SkillMatchEngine.match(myProfile: store.myProfile, peer: peer)
     }
 
+    private var existingSwap: SkillSwapSession? {
+        store.activeOrPendingSwap(with: peer.id)
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 headerCard
+
+                if let existingSwap {
+                    existingSwapBanner(existingSwap)
+                }
 
                 matchExplanationBanner
 
@@ -58,6 +66,38 @@ struct StudentDetailView: View {
         .sheet(isPresented: $showingProposeSheet) {
             ProposeSwapSheet(peer: peer, initialSkillToLearn: preselectedSkill ?? peer.teachingSkills[0])
         }
+    }
+
+    private func existingSwapBanner(_ swap: SkillSwapSession) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Label(
+                    swap.status == .active ? "Active Swap Scheduled" : "Swap Request Pending",
+                    systemImage: "arrow.triangle.2.circlepath.circle.fill"
+                )
+                .font(.subheadline.bold())
+                .foregroundStyle(.indigo)
+                Spacer()
+                Text(swap.scheduledSlot)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+            Text("Learning \(swap.skillToLearn) • \(swap.format.rawValue)")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
+            if swap.status == .active {
+                NavigationLink(destination: SwapWorkspaceView(swapId: swap.id)) {
+                    Label("Open Swap Workspace & Studio", systemImage: "wand.and.stars")
+                        .font(.caption.bold())
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.small)
+            }
+        }
+        .padding(14)
+        .background(Color.indigo.opacity(0.10), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
     private var headerCard: some View {

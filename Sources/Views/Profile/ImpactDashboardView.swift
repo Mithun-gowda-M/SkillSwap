@@ -72,6 +72,7 @@ struct ImpactDashboardView: View {
             .chartYAxis {
                 AxisMarks(position: .leading)
             }
+            .accessibilityLabel("Bar chart of hours exchanged by discipline")
         }
         .padding(16)
         .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
