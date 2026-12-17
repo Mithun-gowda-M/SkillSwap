@@ -33,7 +33,7 @@ struct LoginView: View {
                 .padding(.horizontal, 24)
                 .padding(.vertical, 28)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(AppSurface.groupedBackground)
         }
     }
 
@@ -97,8 +97,7 @@ struct LoginView: View {
                 text: $email,
                 isSecure: false
             )
-            .textInputAutocapitalization(.never)
-            .keyboardType(.emailAddress)
+            .emailInputStyle()
 
             inputField(
                 title: "Password",
@@ -135,7 +134,7 @@ struct LoginView: View {
             }
         }
         .padding(18)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
     private var demoAccessCard: some View {
@@ -162,7 +161,7 @@ struct LoginView: View {
             .controlSize(.large)
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     @ViewBuilder
@@ -179,6 +178,6 @@ struct LoginView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
-        .background(Color(.tertiarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(AppSurface.subtleBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }

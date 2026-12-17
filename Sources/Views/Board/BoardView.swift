@@ -65,10 +65,10 @@ struct BoardView: View {
                     .padding(.vertical, 6)
                 }
             }
-            .background(Color(.systemGroupedBackground))
+            .background(AppSurface.groupedBackground)
             .navigationTitle("Campus Circles")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .adaptiveTrailing) {
                     Button {
                         if boardMode == .skillJams {
                             showingNewJam = true
@@ -128,7 +128,7 @@ struct BoardView: View {
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
                 .background(
-                    isSelected ? (category?.accentColor ?? .indigo) : Color(.secondarySystemGroupedBackground),
+                    isSelected ? (category?.accentColor ?? .indigo) : AppSurface.cardBackground,
                     in: Capsule()
                 )
                 .foregroundStyle(isSelected ? .white : .primary)
@@ -204,7 +204,7 @@ private struct SkillJamCard: View {
             }
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
 
@@ -266,7 +266,7 @@ private struct HelpPostCard: View {
             }
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
 
@@ -310,7 +310,8 @@ private struct NewSkillJamSheet: View {
                 }
             }
             .navigationTitle("Host Skill Jam")
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineNavigationTitle()
+            .macSheetFrame()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -370,7 +371,8 @@ private struct NewHelpPostSheet: View {
                 }
             }
             .navigationTitle("Post Skill Request")
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineNavigationTitle()
+            .macSheetFrame()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }

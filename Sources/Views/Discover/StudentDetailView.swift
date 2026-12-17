@@ -31,9 +31,9 @@ struct StudentDetailView: View {
             .padding()
             .padding(.bottom, 80)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(AppSurface.groupedBackground)
         .navigationTitle(peer.name)
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 0) {
                 Divider()
@@ -91,7 +91,7 @@ struct StudentDetailView: View {
                 .foregroundStyle(.secondary)
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 
     private var matchExplanationBanner: some View {
@@ -165,7 +165,7 @@ struct StudentDetailView: View {
                     .tint(offering.category.accentColor)
                 }
                 .padding(16)
-                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
         }
     }
@@ -204,7 +204,7 @@ struct StudentDetailView: View {
                     Spacer()
                 }
                 .padding(14)
-                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
         }
     }
@@ -221,7 +221,7 @@ struct StudentDetailView: View {
                             .font(.caption.weight(.medium))
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
-                            .background(Color(.tertiarySystemGroupedBackground), in: Capsule())
+                            .background(AppSurface.subtleBackground, in: Capsule())
                     }
                 }
 
@@ -237,7 +237,7 @@ struct StudentDetailView: View {
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
     }
 
@@ -256,7 +256,7 @@ struct StudentDetailView: View {
                     Spacer()
                 }
                 .padding(14)
-                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
         }
     }

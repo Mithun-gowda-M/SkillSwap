@@ -14,9 +14,9 @@ struct ImpactDashboardView: View {
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .background(AppSurface.groupedBackground)
         .navigationTitle("Impact & Ripple")
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
     }
 
     private var savingsHeroCard: some View {
@@ -74,7 +74,7 @@ struct ImpactDashboardView: View {
             }
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     private var rippleChainCard: some View {
@@ -122,7 +122,7 @@ struct ImpactDashboardView: View {
             }
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     private var badgesCard: some View {
@@ -155,12 +155,12 @@ struct ImpactDashboardView: View {
                         .tint(badge.color)
                     }
                     .padding(12)
-                    .background(Color(.tertiarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(AppSurface.subtleBackground, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     .opacity(badge.isUnlocked ? 1.0 : 0.78)
                 }
             }
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }

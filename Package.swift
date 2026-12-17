@@ -6,7 +6,8 @@ import AppleProductTypes
 let package = Package(
     name: "SkillSwap",
     platforms: [
-        .iOS("17.0")
+        .iOS("17.0"),
+        .macOS("14.0")
     ],
     products: [
         .iOSApplication(
@@ -29,6 +30,10 @@ let package = Package(
                 .portraitUpsideDown(.when(deviceFamilies: [.pad]))
             ],
             appCategory: .education
+        ),
+        .executable(
+            name: "SkillSwapMac",
+            targets: ["AppModule"]
         )
     ],
     targets: [

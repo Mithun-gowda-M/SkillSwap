@@ -16,6 +16,9 @@ struct SkillSwapApp: App {
         WindowGroup {
             ContentView()
                 .environment(store)
+                #if os(macOS)
+                .frame(minWidth: 760, minHeight: 600)
+                #endif
         }
     }
 }

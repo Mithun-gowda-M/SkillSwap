@@ -129,7 +129,7 @@ struct SkillConstellationView: View {
                 }
             }
             .frame(height: 360)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .padding(.horizontal)
 
             if let selectedMatch {
@@ -190,7 +190,7 @@ struct SkillConstellationView: View {
             .buttonStyle(.borderedProminent)
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 
     private func nodePosition(

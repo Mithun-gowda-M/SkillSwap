@@ -41,9 +41,9 @@ struct SwapStudioView: View {
                     }
                 }
                 .padding(.top, 8)
-                .background(Color(.systemGroupedBackground))
+                .background(AppSurface.groupedBackground)
                 .navigationTitle("Swap Studio")
-                .navigationBarTitleDisplayMode(.inline)
+                .inlineNavigationTitle()
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Done") { dismiss() }
@@ -189,7 +189,7 @@ private struct SplitTimerPane: View {
                 }
                 .padding(14)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .padding(.horizontal)
             }
             .padding(.bottom, 24)
@@ -264,7 +264,7 @@ private struct WhiteboardPane: View {
                     draw(stroke: activeStroke, in: &context)
                 }
             }
-            .background(Color(.secondarySystemGroupedBackground))
+            .background(AppSurface.cardBackground)
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
@@ -404,7 +404,7 @@ private struct FlashcardsPane: View {
                     .tint(.green)
                 }
                 .padding(14)
-                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
 
                 ForEach(swap.flashcards) { card in
                     let isFlipped = flippedCardIds.contains(card.id)
@@ -483,7 +483,7 @@ private struct FlashcardsPane: View {
                         }
                     }
                     .padding(16)
-                    .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                     .overlay(
                         RoundedRectangle(cornerRadius: 18, style: .continuous)
                             .strokeBorder(card.isMastered ? Color.green.opacity(0.45) : Color.clear, lineWidth: 1.5)

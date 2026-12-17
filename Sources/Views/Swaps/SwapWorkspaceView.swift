@@ -31,9 +31,9 @@ struct SwapWorkspaceView: View {
                     .padding()
                     .padding(.bottom, 80)
                 }
-                .background(Color(.systemGroupedBackground))
+                .background(AppSurface.groupedBackground)
                 .navigationTitle("Swap Workspace")
-                .navigationBarTitleDisplayMode(.inline)
+                .inlineNavigationTitle()
                 .safeAreaInset(edge: .bottom) {
                     if swap.status == .active {
                         VStack(spacing: 0) {
@@ -57,7 +57,7 @@ struct SwapWorkspaceView: View {
                 .sheet(isPresented: $showingCompleteSheet) {
                     completeSessionSheet(swap)
                 }
-                .fullScreenCover(isPresented: $showingStudio) {
+                .adaptiveFullScreenCover(isPresented: $showingStudio) {
                     SwapStudioView(swapId: swap.id)
                 }
                 .sheet(isPresented: $showingSkillProof) {
@@ -119,7 +119,7 @@ struct SwapWorkspaceView: View {
             }
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
 
         if swap.status == .active {
             if swap.isEscrowLocked {
@@ -156,7 +156,7 @@ struct SwapWorkspaceView: View {
                 .tint(swap.isCampusCheckedIn ? .green : .blue)
             }
             .padding(14)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
 
             Button {
                 showingStudio = true
@@ -254,7 +254,7 @@ struct SwapWorkspaceView: View {
             }
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     private func chatCard(_ swap: SkillSwapSession) -> some View {
@@ -272,7 +272,7 @@ struct SwapWorkspaceView: View {
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 8)
                                 .background(
-                                    message.senderIsMe ? Color.indigo : Color(.tertiarySystemGroupedBackground),
+                                    message.senderIsMe ? Color.indigo : AppSurface.subtleBackground,
                                     in: RoundedRectangle(cornerRadius: 14, style: .continuous)
                                 )
                                 .foregroundStyle(message.senderIsMe ? .white : .primary)
@@ -303,7 +303,7 @@ struct SwapWorkspaceView: View {
             }
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     private func completeSessionSheet(_ swap: SkillSwapSession) -> some View {
@@ -351,7 +351,7 @@ struct SwapWorkspaceView: View {
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 7)
                                     .background(
-                                        isSelected ? Color.indigo : Color(.tertiarySystemGroupedBackground),
+                                        isSelected ? Color.indigo : AppSurface.subtleBackground,
                                         in: Capsule()
                                     )
                                     .foregroundStyle(isSelected ? .white : .primary)
@@ -384,7 +384,8 @@ struct SwapWorkspaceView: View {
                 .padding()
             }
             .navigationTitle("Complete Swap")
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineNavigationTitle()
+            .macSheetFrame()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Back") { showingCompleteSheet = false }

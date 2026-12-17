@@ -26,6 +26,7 @@ struct OnboardingView: View {
             .padding(.horizontal, 24)
             .padding(.top, 16)
 
+            #if os(iOS)
             TabView(selection: $currentPage) {
                 welcomePage
                     .tag(0)
@@ -36,12 +37,22 @@ struct OnboardingView: View {
             }
             .tabViewStyle(.page(indexDisplayMode: .always))
             .indexViewStyle(.page(backgroundDisplayMode: .always))
+            #else
+            Group {
+                switch currentPage {
+                case 0: welcomePage
+                case 1: economyPage
+                default: customizeSkillsPage
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            #endif
 
             bottomControls
                 .padding(.horizontal, 24)
                 .padding(.bottom, 24)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(AppSurface.groupedBackground)
     }
 
     private var welcomePage: some View {
@@ -140,7 +151,7 @@ struct OnboardingView: View {
                     )
                 }
                 .padding(16)
-                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
 
                 VStack(alignment: .leading, spacing: 10) {
                     Label("I Want to Learn", systemImage: "lightbulb.fill")
@@ -154,7 +165,7 @@ struct OnboardingView: View {
                     )
                 }
                 .padding(16)
-                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
             .padding(.horizontal, 24)
             .padding(.top, 12)
@@ -211,7 +222,7 @@ struct OnboardingView: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 7)
-        .background(Color(.secondarySystemGroupedBackground), in: Capsule())
+        .background(AppSurface.cardBackground, in: Capsule())
     }
 
     private func howItWorksCard(icon: String, color: Color, title: String, detail: String) -> some View {
@@ -232,7 +243,7 @@ struct OnboardingView: View {
             Spacer(minLength: 0)
         }
         .padding(14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
     private func finishOnboarding(applyCustomSelections: Bool) {
@@ -294,7 +305,7 @@ private struct FlowChipGrid: View {
                     .padding(.horizontal, 10)
                     .padding(.vertical, 8)
                     .background(
-                        isSelected ? accentColor : Color(.tertiarySystemGroupedBackground),
+                        isSelected ? accentColor : AppSurface.subtleBackground,
                         in: RoundedRectangle(cornerRadius: 10, style: .continuous)
                     )
                     .foregroundStyle(isSelected ? .white : .primary)

@@ -130,7 +130,8 @@ struct ProposeSwapSheet: View {
             }
         }
         .navigationTitle("Propose Swap")
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
+        .macSheetFrame()
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancel") { dismiss() }

@@ -55,11 +55,11 @@ struct DiscoverView: View {
                 }
                 .padding(.vertical, 12)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(AppSurface.groupedBackground)
             .navigationTitle("Discover Peers")
             .searchable(text: $searchText, prompt: "Search skills, majors, or students")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .adaptiveTrailing) {
                     CreditPillButton(credits: store.swapCredits)
                 }
             }
@@ -156,7 +156,7 @@ struct DiscoverView: View {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             .padding(.horizontal)
 
             Picker("View Mode", selection: $viewMode.animation(.snappy)) {
@@ -213,7 +213,7 @@ struct DiscoverView: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .background(
-                isSelected ? color : Color(.secondarySystemGroupedBackground),
+                isSelected ? color : AppSurface.cardBackground,
                 in: Capsule()
             )
             .foregroundStyle(isSelected ? .white : .primary)
@@ -259,7 +259,7 @@ private struct MutualSpotlightCard: View {
         }
         .padding(14)
         .frame(width: 245, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .strokeBorder(Color.green.opacity(0.35), lineWidth: 1)
@@ -340,6 +340,6 @@ private struct StudentMatchCard: View {
             }
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }

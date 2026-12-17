@@ -33,9 +33,10 @@ struct SkillProofView: View {
                 }
                 .padding()
             }
-            .background(Color(.systemGroupedBackground))
+            .background(AppSurface.groupedBackground)
             .navigationTitle("Skill Proof")
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineNavigationTitle()
+            .macSheetFrame()
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }

@@ -60,10 +60,10 @@ struct SwapsView: View {
                     .padding(.bottom, 20)
                 }
             }
-            .background(Color(.systemGroupedBackground))
+            .background(AppSurface.groupedBackground)
             .navigationTitle("My Swaps")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .adaptiveTrailing) {
                     CreditPillButton(credits: store.swapCredits)
                 }
             }
@@ -179,7 +179,7 @@ private struct SwapSessionCard: View {
             }
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
 
@@ -275,6 +275,6 @@ private struct SwapRequestCard: View {
             }
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(AppSurface.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }

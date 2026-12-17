@@ -17,5 +17,6 @@ Students want to learn new skills but often cannot afford paid courses or tutori
 - **Contextual Discovery (`TipKit`)**: Built-in `TipKit` popovers help first-time judges and students discover the Skill Graph, Escrow, and Live Swap Studio effortlessly.
 - **Campus Skill Jams & Impact Analytics (`Swift Charts`)**: Join or host free micro-workshops (`Skill Jams`), visualize hours exchanged by discipline with `Charts`, unlock milestone badges, and track the **Pay-It-Forward Ripple Chain**.
 
-## Opening the Project
-Open `SkillSwap.swiftpm` directly in **Xcode** or **Swift Playgrounds** (iOS 17+).
+## Compatibility & Opening the Project
+- **macOS (Apple Silicon & Intel, macOS 14.0+):** Open `SkillSwap.swiftpm` in **Xcode** and select **SkillSwapMac** (`My Mac`) or **SkillSwap** (`My Mac (Mac Catalyst)` / `My Mac (Designed for iPad)`).
+- **Swift Playgrounds (Mac & iPad) / Swift Student Challenge:** Double-click `SkillSwap.swiftpm` to open directly as an iOS/iPadOS App Playground (`iOS 17.0+`).

@@ -258,7 +258,8 @@ struct AddTeachingSkillSheet: View {
                 }
             }
             .navigationTitle("Add Teaching Skill")
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineNavigationTitle()
+            .macSheetFrame()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -301,7 +302,8 @@ private struct AddLearningGoalSheet: View {
                     .lineLimit(2...4)
             }
             .navigationTitle("Add Learning Goal")
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineNavigationTitle()
+            .macSheetFrame()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
