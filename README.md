@@ -74,8 +74,8 @@ Students want to learn practical skills—such as SwiftUI, UI/UX design, guitar,
 
 ## 6. Prototype Screenshots & Sketches
 
-- **Figma Link:** *Not applicable — prototype screenshots captured directly from the running Xcode build are provided below (or insert your Figma link here with "Anyone with the link can view").*
-- **Working Sketches:** See [`initial skecth/SkillSwap_Sketchbook_6Pages.pdf`](./initial%20skecth/SkillSwap_Sketchbook_6Pages.pdf) and [`initial skecth/SKETCHBOOK_GUIDE.md`](./initial%20skecth/SKETCHBOOK_GUIDE.md) for all 6 labeled hand-drawn sketchbook pages and navigation arrows.
+- **Figma Link:** *Not applicable — prototype screenshots of every screen captured directly from the running Xcode build are provided below (per submission guidelines).*
+- **Working Sketches:** See the hand-drawn notebook photos in [`initial skecth/notebook_photos/`](./initial%20skecth/notebook_photos), the 6-page sketch PDF [`initial skecth/SkillSwap_Sketchbook_6Pages.pdf`](./initial%20skecth/SkillSwap_Sketchbook_6Pages.pdf), and [`initial skecth/SKETCHBOOK_GUIDE.md`](./initial%20skecth/SKETCHBOOK_GUIDE.md).
 
 | Screen | Screenshot | Caption |
 | :--- | :---: | :--- |
@@ -96,7 +96,7 @@ Students want to learn practical skills—such as SwiftUI, UI/UX design, guitar,
 
 ## 7. Student Details
 
-- **Name:** `[YOUR FULL NAME]`
-- **Roll Number:** `[YOUR ROLL NUMBER]`
-- **Section:** `[YOUR SECTION]`
+- **Name:** Mithun Gowda M
+- **Roll Number:** 1BY26AI421
+- **Section:** 2nd Year AIML - C
 - **GitHub:** https://github.com/Mithun-gowda-M/SkillSwap
