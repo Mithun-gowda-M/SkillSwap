@@ -1,0 +1,421 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		300000000000000000000001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000001 /* ContentView.swift */; };
+		300000000000000000000002 /* SkillSwapModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000002 /* SkillSwapModels.swift */; };
+		300000000000000000000003 /* AppTips.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000003 /* AppTips.swift */; };
+		300000000000000000000004 /* LessonPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000004 /* LessonPlanner.swift */; };
+		300000000000000000000005 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000005 /* SampleData.swift */; };
+		300000000000000000000006 /* SkillSwapStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000006 /* SkillSwapStore.swift */; };
+		300000000000000000000007 /* SpeechCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000007 /* SpeechCoach.swift */; };
+		300000000000000000000008 /* SkillSwapApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000008 /* SkillSwapApp.swift */; };
+		300000000000000000000009 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000009 /* LoginView.swift */; };
+		30000000000000000000000A /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000A /* BoardView.swift */; };
+		30000000000000000000000B /* PlatformSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000B /* PlatformSupport.swift */; };
+		30000000000000000000000C /* SharedComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000C /* SharedComponents.swift */; };
+		30000000000000000000000D /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000D /* DiscoverView.swift */; };
+		30000000000000000000000E /* ProposeSwapSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000E /* ProposeSwapSheet.swift */; };
+		30000000000000000000000F /* SkillConstellationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000F /* SkillConstellationView.swift */; };
+		300000000000000000000010 /* StudentDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000010 /* StudentDetailView.swift */; };
+		300000000000000000000011 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000011 /* HomeView.swift */; };
+		300000000000000000000012 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000012 /* OnboardingView.swift */; };
+		300000000000000000000013 /* ImpactDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000013 /* ImpactDashboardView.swift */; };
+		300000000000000000000014 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000014 /* ProfileView.swift */; };
+		300000000000000000000015 /* SkillProofView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000015 /* SkillProofView.swift */; };
+		300000000000000000000016 /* SwapStudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000016 /* SwapStudioView.swift */; };
+		300000000000000000000017 /* SwapWorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000017 /* SwapWorkspaceView.swift */; };
+		300000000000000000000018 /* SwapsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000018 /* SwapsView.swift */; };
+		300000000000000000000064 /* SkillSwapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000064 /* SkillSwapTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		400000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 100000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 100000000000000000000008;
+			remoteInfo = SkillSwap;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		200000000000000000000001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ContentView.swift"; path = "Sources/ContentView.swift"; sourceTree = "<group>"; };
+		200000000000000000000002 /* SkillSwapModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SkillSwapModels.swift"; path = "Sources/Models/SkillSwapModels.swift"; sourceTree = "<group>"; };
+		200000000000000000000003 /* AppTips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppTips.swift"; path = "Sources/Services/AppTips.swift"; sourceTree = "<group>"; };
+		200000000000000000000004 /* LessonPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LessonPlanner.swift"; path = "Sources/Services/LessonPlanner.swift"; sourceTree = "<group>"; };
+		200000000000000000000005 /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SampleData.swift"; path = "Sources/Services/SampleData.swift"; sourceTree = "<group>"; };
+		200000000000000000000006 /* SkillSwapStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SkillSwapStore.swift"; path = "Sources/Services/SkillSwapStore.swift"; sourceTree = "<group>"; };
+		200000000000000000000007 /* SpeechCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SpeechCoach.swift"; path = "Sources/Services/SpeechCoach.swift"; sourceTree = "<group>"; };
+		200000000000000000000008 /* SkillSwapApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SkillSwapApp.swift"; path = "Sources/SkillSwapApp.swift"; sourceTree = "<group>"; };
+		200000000000000000000009 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LoginView.swift"; path = "Sources/Views/Auth/LoginView.swift"; sourceTree = "<group>"; };
+		20000000000000000000000A /* BoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoardView.swift"; path = "Sources/Views/Board/BoardView.swift"; sourceTree = "<group>"; };
+		20000000000000000000000B /* PlatformSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PlatformSupport.swift"; path = "Sources/Views/Components/PlatformSupport.swift"; sourceTree = "<group>"; };
+		20000000000000000000000C /* SharedComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SharedComponents.swift"; path = "Sources/Views/Components/SharedComponents.swift"; sourceTree = "<group>"; };
+		20000000000000000000000D /* DiscoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiscoverView.swift"; path = "Sources/Views/Discover/DiscoverView.swift"; sourceTree = "<group>"; };
+		20000000000000000000000E /* ProposeSwapSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProposeSwapSheet.swift"; path = "Sources/Views/Discover/ProposeSwapSheet.swift"; sourceTree = "<group>"; };
+		20000000000000000000000F /* SkillConstellationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SkillConstellationView.swift"; path = "Sources/Views/Discover/SkillConstellationView.swift"; sourceTree = "<group>"; };
+		200000000000000000000010 /* StudentDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StudentDetailView.swift"; path = "Sources/Views/Discover/StudentDetailView.swift"; sourceTree = "<group>"; };
+		200000000000000000000011 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HomeView.swift"; path = "Sources/Views/Home/HomeView.swift"; sourceTree = "<group>"; };
+		200000000000000000000012 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingView.swift"; path = "Sources/Views/Onboarding/OnboardingView.swift"; sourceTree = "<group>"; };
+		200000000000000000000013 /* ImpactDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ImpactDashboardView.swift"; path = "Sources/Views/Profile/ImpactDashboardView.swift"; sourceTree = "<group>"; };
+		200000000000000000000014 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProfileView.swift"; path = "Sources/Views/Profile/ProfileView.swift"; sourceTree = "<group>"; };
+		200000000000000000000015 /* SkillProofView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SkillProofView.swift"; path = "Sources/Views/Swaps/SkillProofView.swift"; sourceTree = "<group>"; };
+		200000000000000000000016 /* SwapStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SwapStudioView.swift"; path = "Sources/Views/Swaps/SwapStudioView.swift"; sourceTree = "<group>"; };
+		200000000000000000000017 /* SwapWorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SwapWorkspaceView.swift"; path = "Sources/Views/Swaps/SwapWorkspaceView.swift"; sourceTree = "<group>"; };
+		200000000000000000000018 /* SwapsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SwapsView.swift"; path = "Sources/Views/Swaps/SwapsView.swift"; sourceTree = "<group>"; };
+		200000000000000000000064 /* SkillSwapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SkillSwapTests.swift"; path = "Tests/AppModuleTests/SkillSwapTests.swift"; sourceTree = "<group>"; };
+		200000000000000000000385 /* SkillSwap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SkillSwap.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		200000000000000000000386 /* SkillSwapTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SkillSwapTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		10000000000000000000000D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10000000000000000000001D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		100000000000000000000005 = {
+			isa = PBXGroup;
+			children = (
+				100000000000000000000006 /* Sources */,
+				100000000000000000000016 /* Tests */,
+				100000000000000000000007 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		100000000000000000000006 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000001 /* ContentView.swift */,
+				200000000000000000000002 /* SkillSwapModels.swift */,
+				200000000000000000000003 /* AppTips.swift */,
+				200000000000000000000004 /* LessonPlanner.swift */,
+				200000000000000000000005 /* SampleData.swift */,
+				200000000000000000000006 /* SkillSwapStore.swift */,
+				200000000000000000000007 /* SpeechCoach.swift */,
+				200000000000000000000008 /* SkillSwapApp.swift */,
+				200000000000000000000009 /* LoginView.swift */,
+				20000000000000000000000A /* BoardView.swift */,
+				20000000000000000000000B /* PlatformSupport.swift */,
+				20000000000000000000000C /* SharedComponents.swift */,
+				20000000000000000000000D /* DiscoverView.swift */,
+				20000000000000000000000E /* ProposeSwapSheet.swift */,
+				20000000000000000000000F /* SkillConstellationView.swift */,
+				200000000000000000000010 /* StudentDetailView.swift */,
+				200000000000000000000011 /* HomeView.swift */,
+				200000000000000000000012 /* OnboardingView.swift */,
+				200000000000000000000013 /* ImpactDashboardView.swift */,
+				200000000000000000000014 /* ProfileView.swift */,
+				200000000000000000000015 /* SkillProofView.swift */,
+				200000000000000000000016 /* SwapStudioView.swift */,
+				200000000000000000000017 /* SwapWorkspaceView.swift */,
+				200000000000000000000018 /* SwapsView.swift */,
+			);
+			name = Sources;
+			sourceTree = "<group>";
+		};
+		100000000000000000000016 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000064 /* SkillSwapTests.swift */,
+			);
+			name = Tests;
+			sourceTree = "<group>";
+		};
+		100000000000000000000007 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000385 /* SkillSwap.app */,
+				200000000000000000000386 /* SkillSwapTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		100000000000000000000008 /* SkillSwap */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 100000000000000000000009 /* Build configuration list for PBXNativeTarget "SkillSwap" */;
+			buildPhases = (
+				10000000000000000000000C /* Sources */,
+				10000000000000000000000D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SkillSwap;
+			productName = SkillSwap;
+			productReference = 200000000000000000000385 /* SkillSwap.app */;
+			productType = "com.apple.product-type.application";
+		};
+		100000000000000000000018 /* SkillSwapTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 100000000000000000000019 /* Build configuration list for PBXNativeTarget "SkillSwapTests" */;
+			buildPhases = (
+				10000000000000000000001C /* Sources */,
+				10000000000000000000001D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				400000000000000000000002 /* PBXTargetDependency */,
+			);
+			name = SkillSwapTests;
+			productName = SkillSwapTests;
+			productReference = 200000000000000000000386 /* SkillSwapTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		100000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					100000000000000000000008 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					100000000000000000000018 = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = 100000000000000000000008;
+					};
+				};
+			};
+			buildConfigurationList = 100000000000000000000002 /* Build configuration list for PBXProject "SkillSwap" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 100000000000000000000005;
+			productRefGroup = 100000000000000000000007 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				100000000000000000000008 /* SkillSwap */,
+				100000000000000000000018 /* SkillSwapTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		10000000000000000000000C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				300000000000000000000001 /* ContentView.swift in Sources */,
+				300000000000000000000002 /* SkillSwapModels.swift in Sources */,
+				300000000000000000000003 /* AppTips.swift in Sources */,
+				300000000000000000000004 /* LessonPlanner.swift in Sources */,
+				300000000000000000000005 /* SampleData.swift in Sources */,
+				300000000000000000000006 /* SkillSwapStore.swift in Sources */,
+				300000000000000000000007 /* SpeechCoach.swift in Sources */,
+				300000000000000000000008 /* SkillSwapApp.swift in Sources */,
+				300000000000000000000009 /* LoginView.swift in Sources */,
+				30000000000000000000000A /* BoardView.swift in Sources */,
+				30000000000000000000000B /* PlatformSupport.swift in Sources */,
+				30000000000000000000000C /* SharedComponents.swift in Sources */,
+				30000000000000000000000D /* DiscoverView.swift in Sources */,
+				30000000000000000000000E /* ProposeSwapSheet.swift in Sources */,
+				30000000000000000000000F /* SkillConstellationView.swift in Sources */,
+				300000000000000000000010 /* StudentDetailView.swift in Sources */,
+				300000000000000000000011 /* HomeView.swift in Sources */,
+				300000000000000000000012 /* OnboardingView.swift in Sources */,
+				300000000000000000000013 /* ImpactDashboardView.swift in Sources */,
+				300000000000000000000014 /* ProfileView.swift in Sources */,
+				300000000000000000000015 /* SkillProofView.swift in Sources */,
+				300000000000000000000016 /* SwapStudioView.swift in Sources */,
+				300000000000000000000017 /* SwapWorkspaceView.swift in Sources */,
+				300000000000000000000018 /* SwapsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10000000000000000000001C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				300000000000000000000064 /* SkillSwapTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		400000000000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 100000000000000000000008 /* SkillSwap */;
+			targetProxy = 400000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		100000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		100000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		10000000000000000000000A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.studentchallenge.SkillSwap;
+				PRODUCT_MODULE_NAME = AppModule;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		10000000000000000000000B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.studentchallenge.SkillSwap;
+				PRODUCT_MODULE_NAME = AppModule;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		10000000000000000000001A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.studentchallenge.SkillSwapTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SkillSwap.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SkillSwap";
+			};
+			name = Debug;
+		};
+		10000000000000000000001B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.studentchallenge.SkillSwapTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SkillSwap.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SkillSwap";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		100000000000000000000002 /* Build configuration list for PBXProject "SkillSwap" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				100000000000000000000003 /* Debug */,
+				100000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		100000000000000000000009 /* Build configuration list for PBXNativeTarget "SkillSwap" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10000000000000000000000A /* Debug */,
+				10000000000000000000000B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		100000000000000000000019 /* Build configuration list for PBXNativeTarget "SkillSwapTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10000000000000000000001A /* Debug */,
+				10000000000000000000001B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 100000000000000000000001 /* Project object */;
+}

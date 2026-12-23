@@ -213,7 +213,7 @@ final class SkillSwapStore {
                 id: "studio_learner",
                 title: "Studio Scholar",
                 subtitle: "Master 3 Swap Studio flashcards",
-                symbolName: "rectangle.stack.badge.checkmark",
+                symbolName: "checkmark.rectangle.stack.fill",
                 color: .green,
                 progress: masteredCards + boardHelps,
                 target: 3
