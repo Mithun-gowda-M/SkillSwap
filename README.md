@@ -72,9 +72,9 @@ Students want to learn practical skills—such as SwiftUI, UI/UX design, guitar,
 
 ---
 
-## 6. Prototype Screenshots & Sketches
+## 6. Prototype Screenshots, Figma Link & Sketches
 
-- **Figma Link:** *Not applicable — prototype screenshots of every screen captured directly from the running Xcode build are provided below (per submission guidelines).*
+- **Figma Prototype Link:** [View SkillSwap Prototype in Figma](https://www.figma.com/design/T2bH3GKdofi1FaqaFnolrw/Untitled?node-id=0-1&t=0Mkqr7y0vLD9BHHS-1) (`https://www.figma.com/design/T2bH3GKdofi1FaqaFnolrw/Untitled?node-id=0-1&t=0Mkqr7y0vLD9BHHS-1`)
 - **Working Sketches:** See the hand-drawn notebook photos in [`initial skecth/notebook_photos/`](./initial%20skecth/notebook_photos), the 6-page sketch PDF [`initial skecth/SkillSwap_Sketchbook_6Pages.pdf`](./initial%20skecth/SkillSwap_Sketchbook_6Pages.pdf), and [`initial skecth/SKETCHBOOK_GUIDE.md`](./initial%20skecth/SKETCHBOOK_GUIDE.md).
 
 | Screen | Screenshot | Caption |
