@@ -23,7 +23,7 @@ Students want to learn practical skills—such as SwiftUI, UI/UX design, guitar,
 - **3-in-1 Live Swap Studio (`SwapStudioView`):**
   1. **Fair Split-Timer:** Two-half `20:00` countdown ring with `.sensoryFeedback` role-switch cues.
   2. **Sketch Whiteboard (`SwiftUI Canvas`):** Draw UI wireframes, math graphs, or chord charts and save snapshots directly into session chat.
-  3. **Voice-Guided Recall Flashcards (`NaturalLanguage` + `AVFoundation`):** Extracts concepts offline and speaks cards aloud in English, Spanish, or Japanese (`AVSpeechSynthesizer`).
+  3. **Voice-Guided Recall Flashcards (`NaturalLanguage` + `AVFoundation`):** Extracts concepts offline and speaks cards aloud in English, Spanish, French, or Japanese (`AVSpeechSynthesizer`).
 - **Verified Skill Proof Micro-Credentials (`SkillProofView`):** Completing a swap unlocks behavioral endorsement tags (*Patient Mentor*, *Visual Explainer*, *Hands-On Practice*) and a shareable credential card (`ShareLink`).
 - **Campus Circles (`BoardView`):** Join or host free group **Skill Jams** or answer **Help Board** requests for `+1` Swap Credit.
 - **Impact Analytics & Pay-It-Forward Ripple (`ImpactDashboardView`):** `Swift Charts` (`BarMark`) breakdown of hours exchanged by discipline, estimated tuition saved (`$45/hr`), milestone badges, and a vertical **Pay-It-Forward Ripple Chain**.
@@ -40,7 +40,7 @@ Students want to learn practical skills—such as SwiftUI, UI/UX design, guitar,
   - `Observation` (`@Observable` reactive store)
   - `TipKit` (contextual feature discovery popovers)
   - `NaturalLanguage` (`NLTagger` on-device keyword extraction)
-  - `AVFoundation` (`AVSpeechSynthesizer` multilingual pronunciation & read-aloud)
+  - `AVFoundation` (`AVSpeechSynthesizer` offline read-aloud coaching in English, Spanish, French, and Japanese — `en-US`, `es-ES`, `fr-FR`, `ja-JP`)
   - `Swift Charts` (`BarMark` analytics dashboard)
   - `XCTest` (automated unit tests)
 - **Project Formats Included:** Both `SkillSwap.xcodeproj` (standard Xcode project) and `Package.swift` (`.swiftpm` App Playground).
@@ -74,8 +74,9 @@ Students want to learn practical skills—such as SwiftUI, UI/UX design, guitar,
 
 ## 6. Prototype Screenshots, Figma Link & Sketches
 
-- **Figma Prototype Link:** [View SkillSwap Prototype in Figma](https://www.figma.com/design/T2bH3GKdofi1FaqaFnolrw/Untitled?node-id=0-1&t=0Mkqr7y0vLD9BHHS-1) (`https://www.figma.com/design/T2bH3GKdofi1FaqaFnolrw/Untitled?node-id=0-1&t=0Mkqr7y0vLD9BHHS-1`)
-- **Working Sketches:** See the hand-drawn notebook photos in [`initial skecth/notebook_photos/`](./initial%20skecth/notebook_photos), the 6-page sketch PDF [`initial skecth/SkillSwap_Sketchbook_6Pages.pdf`](./initial%20skecth/SkillSwap_Sketchbook_6Pages.pdf), and [`initial skecth/SKETCHBOOK_GUIDE.md`](./initial%20skecth/SKETCHBOOK_GUIDE.md).
+- **Figma Prototype Link (Public — Anyone with the link can view):** [SkillSwap — Student Skill Exchange (AIML 2026)](https://www.figma.com/make/5HETvBlCvcrxHBJIGxAjzW/SkillSwap-%E2%80%94-Student-Skill-Exchange--AIML-2026-) (`https://www.figma.com/make/5HETvBlCvcrxHBJIGxAjzW/SkillSwap-%E2%80%94-Student-Skill-Exchange--AIML-2026-`)
+- **Submission Report PDF:** [`SkillSwap_SkillLab_Submission_MithunGowdaM_1BY26AI421.pdf`](./SkillSwap_SkillLab_Submission_MithunGowdaM_1BY26AI421.pdf) — Complete 15-page AIML 2026 submission report with all 8 cropped notebook scans, walkthroughs, Figma link, 12 screenshots, and repository documentation.
+- **Working Sketches:** See the 8 original hand-drawn notebook photos in [`initial skecth/notebook_photos/`](./initial%20skecth/notebook_photos), the cropped & scan-cleaned versions in [`initial skecth/cropped_sketches/`](./initial%20skecth/cropped_sketches), the 6-page sketch PDF [`initial skecth/SkillSwap_Sketchbook_6Pages.pdf`](./initial%20skecth/SkillSwap_Sketchbook_6Pages.pdf), and [`initial skecth/SKETCHBOOK_GUIDE.md`](./initial%20skecth/SKETCHBOOK_GUIDE.md).
 
 | Screen | Screenshot | Caption |
 | :--- | :---: | :--- |
